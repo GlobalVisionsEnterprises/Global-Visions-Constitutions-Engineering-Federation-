@@ -1,5 +1,4 @@
 # GlobalVisions/guardian-engineering-federation # GlobalVisions/guardian-engineering-federation
-# Copilot Chat Conversation Export: Global Visions constitutional GitHub engineering federation
 
 **User:** @GlobalVisionsEnterprises
 **Thread URL:** https://github.com/copilot/c/c62f94ed-6c4c-498f-911c-37228f6e06b2
