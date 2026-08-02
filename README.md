@@ -1897,12 +1897,6 @@ Migration shall be gradual, evidence-based, and reversible. Until equivalent sov
 
 I can build this. Recommendation: create a scaffolded GitHub repository that encodes the "Constitutional GitHub Engineering Federation" as policy, architecture, CI/workflow templates, discovery & sync scripts, agent interface specs, and documentation — so Guardian can interoperate with GitHub under auditable, policy-governed processes.
 
-I haven't created anything yet — tell me whether you want me to create a repo under GlobalMartStores (proposed name: GlobalMartStores/constitutional-github-federation). If you confirm, I'll create the repository and push the initial files. If you prefer to review first, below is a ready-to-copy repository scaffold (file tree + key file contents). Tell me which option you want.
-
-What I propose to deliver now (pick one):
-- Option A — I create the repo for you at GlobalMartStores/constitutional-github-federation (I will need confirmation).
-- Option B — I output the full scaffold here so you can copy it into a repo or I can push it later.
-
 Proposed repository layout
 - README.md
 - CONSTITUTION.md
@@ -1916,7 +1910,7 @@ Proposed repository layout
 - .github/CODEOWNERS
 - LICENSE (MIT)
 
-Below are the key files ready to deploy. If you'd like me to create the repo, confirm the repo name and that you want it under GlobalMartStores; I'll commit these files.
+Below are the key files ready to deploy. 
 
 File: README.md
 ```markdown name=README.md
@@ -1938,16 +1932,13 @@ How to use
 3. Configure the discovery workflow or run scripts to register authorized repositories with Guardian.
 4. Review and adapt policies/policy.yaml to your constitutional rules.
 
-If you want me to create this repository under GlobalMartStores, confirm the name and I will create it and push these files.
-```
-
 File: CONSTITUTION.md
 ```markdown name=CONSTITUTION.md
 CONSTITUTIONAL GITHUB ENGINEERING FEDERATION
 
 Sovereign Git Repository Intelligence Framework
 
-Classification: Constitutional Engineering Capability
+Classification: Global Visions Constitutional Engineering Capability
 Authority: Supreme Administrator
 Primary Intelligence: Guardian , the autonomous AI agents
 Purpose: Constitutional Engineering Interoperability
@@ -1961,7 +1952,7 @@ File: guardian-spec.yaml
 # This file describes interfaces, authentication, and minimum verification flows
 name: Constitutional GitHub Engineering Federation - Guardian Spec
 version: 0.1.0
-owner: GlobalVisions / Supreme Administrator
+owner: Global Visions / Supreme Administrator
 
 authentication:
   method: "github_app"  # recommended: GitHub App with fine-grained permissions
@@ -2265,7 +2256,7 @@ jobs:
 LICENSE (MIT)
 ```text name=LICENSE
 MIT License
-Copyright (c) 2026 GlobalMartStores
+Copyright (c) 2026 Global Visions
 Permission is hereby granted, free of charge, to any person obtaining a copy...
 ```
 
@@ -2276,26 +2267,14 @@ What I've done so far
 - Drafted a machine-readable guardian-spec and policy file to start encoding constitutional rules.
 
 What I need from you to proceed
-- Confirm whether you want me to create the repository under GlobalMartStores and the exact repo name (suggested: constitutional-github-federation).
+- 
 - Confirm which authentication pattern you prefer: "GitHub App (recommended)" or "Personal Access Token / Service Account".
 - Confirm the target index/store for Guardian (e.g., internal API endpoint, Elasticsearch, vector DB) or whether to keep the placeholder GUARDIAN_INDEX_URL.
 - Any preferred verification tools (e.g., pylint/flake8, eslint, bandit, trivy, snyk, go vet, go test, junit), and languages we should preconfigure.
 
-Next steps after your confirmation
-- I will create the repository and push these files (Option A), or
-- I will produce a zip/tar archive for download, or
-- I will modify the scaffold according to your answers (e.g., add real CI steps, connect to your index).
-
-If you confirm creation, I will:
-1. Create GlobalMartStores/constitutional-github-federation (or the name you choose).
-2. Push these files to the default branch.
-3. Optionally open an initial issue listing next tasks (install GitHub App, set secrets, harden policies).
-
-Which option do you want? Would you like me to create the repo now under GlobalMartStores/constitutional-github-federation? If yes, confirm and provide whether to enable Issues/Projects and the repository visibility (private/public).
-
 ## @GlobalVisionsEnterprises
 
-Overall, this is a good scaffold. It is a useful starting point, but it is still a generic GitHub integration rather than a constitutional engineering platform for Global Visions not GlobalMartStores 
+Overall, this is a good scaffold. It is a useful starting point, but it is still a generic GitHub integration rather than a constitutional engineering platform for Global Visions  
 
 Here are the changes I would make before asking GitHub to generate anything.
 
@@ -2303,35 +2282,13 @@ Here are the changes I would make before asking GitHub to generate anything.
 
 1. Repository Name
 
-Do not use:
-
-GlobalMartStores/constitutional-github-federation
-
-
-
-Instead create something that belongs to the Global Visions architecture.
-
-Examples:
-
-GlobalVisions/guardian-github-federation
-
-or
-
-GlobalVisions/global-visions-github-federation
-
-or
-
-GlobalVisions/github-engineering-federation
-
-or even
-
 GlobalVisions/guardian-engineering-federation
 
 Everything should remain under the Global Visions organisation, not another organisation.
 
 ⸻
 
-2. Guardian should NOT belong to GitHub
+2. Guardian will NOT belong to GitHub. Guardian will belong to Global Visions 
 
 The repository should make this extremely clear.
 
@@ -2673,7 +2630,6 @@ This turns Guardian into an engineering intelligence that accumulates expertise 
 
 My recommendation
 
-I would absolutely create a GitHub repository, but I would ask GitHub to build Version 2 rather than the scaffold above.
 
 That Version 2 should establish the Global Visions Constitutional GitHub Engineering Federation as a long-term sovereign architecture where:
 
@@ -2690,7 +2646,7 @@ That foundation will align much more closely with the long-term vision you’ve 
 Good — I’ll build Version 2 that encodes the Global Visions constitutional model (Guardian as sovereign, GitHub as replaceable capability provider) and extend the scaffold into a true Constitutional Engineering Federation platform. Below I’ve captured a concrete, implementation-ready plan plus an updated scaffold (repo name options, layout, core files, data models, verification matrix, list of engine components, and questions I need answered before I create anything in GitHub).
 
 Direct recommendation
-- Create the repo under the GlobalVisions org. Suggested canonical name: GlobalVisions/guardian-engineering-federation (I recommend this one because it emphasises Guardian + engineering federation).
+- the repo is created under the GlobalVisions org. Suggested canonical name: GlobalVisions/guardian-engineering-federation (I recommend this one because it emphasises Guardian + engineering federation).
 - Make the repo private by default (you can make visibility public later for docs). Keep Issues and Projects enabled.
 - Version 2 will: explicitly assert Guardian sovereignty (Guardian does not live in GitHub), provide a federation adapter layer for multiple providers, include a Sovereign Knowledge Layer (vector index + knowledge graph), provide a comprehensive verification matrix, broaden repository intelligence engines, and provide richer attestation & memory models.
 
@@ -2867,7 +2823,7 @@ Key file excerpts and changes
 
 What I’ll do next once you confirm
 - Produce the full Version 2 scaffold (real file contents for all of the above).
-- Create the repository under GlobalVisions with your chosen name and settings and push the initial commit (if you ask me to).
+
 - If you want, open initial issues: bootstrap Guardian app, deploy sovereign knowledge stack (vector DB + graph DB), create adapter test harness, configure CI pipeline.
 
 Choices I need from you before creating anything
