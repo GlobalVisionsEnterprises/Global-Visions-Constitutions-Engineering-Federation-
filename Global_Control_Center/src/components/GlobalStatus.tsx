@@ -13,33 +13,42 @@ export function GlobalStatus() {
           Global Status
         </div>
 
-        <div className="relative my-2 h-[140px] w-[140px]">
+        <div className="relative my-2 h-[148px] w-[148px]">
           <div
-            className="absolute inset-[-10px] rounded-full"
+            className="absolute inset-[-14px] rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(0,229,255,0.28), transparent 68%)',
-              filter: 'blur(4px)',
-            }}
-          />
-          <motion.img
-            src={earth}
-            alt="Holographic Earth"
-            className="relative h-full w-full object-contain"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 24, ease: 'linear', repeat: Infinity }}
-            style={{
-              filter: 'drop-shadow(0 0 18px rgba(0,229,255,0.55))',
+                'radial-gradient(circle, rgba(0,229,255,0.35), transparent 68%)',
+              filter: 'blur(6px)',
             }}
           />
           <div
-            className="absolute inset-0 rounded-full pointer-events-none opacity-40 mix-blend-screen"
+            className="relative h-full w-full overflow-hidden rounded-full"
             style={{
-              backgroundImage:
-                'repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,229,255,0.12) 3px, rgba(0,229,255,0.12) 4px)',
-              animation: 'scan-lines 2.8s linear infinite',
+              border: '1px solid rgba(0,229,255,0.45)',
+              boxShadow:
+                '0 0 28px rgba(0,229,255,0.45), inset 0 0 22px rgba(0,180,255,0.35)',
             }}
-          />
+          >
+            <motion.img
+              src={earth}
+              alt="Holographic Earth"
+              className="h-full w-full object-cover scale-[1.15]"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 24, ease: 'linear', repeat: Infinity }}
+              style={{
+                filter: 'saturate(1.25) brightness(1.05)',
+              }}
+            />
+            <div
+              className="absolute inset-0 pointer-events-none opacity-45 mix-blend-screen"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,229,255,0.14) 3px, rgba(0,229,255,0.14) 4px)',
+                animation: 'scan-lines 2.8s linear infinite',
+              }}
+            />
+          </div>
         </div>
 
         <div className="flex items-center gap-2">

@@ -170,7 +170,7 @@ export function CommandCenter() {
           ref={gridRef}
           className="no-scrollbar flex-1 overflow-y-auto pr-1"
         >
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 pb-1">
+          <div className="grid grid-cols-4 gap-3.5 pb-1">
             {apps.map((app) => (
               <CommandTile key={app.id} app={app} />
             ))}

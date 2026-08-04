@@ -31,7 +31,7 @@ const indicators: Indicator[] = [
 
 export function SystemMetrics() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1.4fr_0.8fr] gap-3.5 h-full">
+    <div className="grid grid-cols-[1.4fr_0.8fr] gap-3.5 h-full">
       <GlassPanel className="px-4 py-3.5 h-full" breathing>
         <div
           className="text-[12px] uppercase tracking-[0.2em] mb-3"
