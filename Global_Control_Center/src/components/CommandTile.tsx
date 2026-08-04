@@ -21,7 +21,7 @@ export function CommandTile({ app }: CommandTileProps) {
     <motion.div whileHover={{ y: -3, scale: 1.015 }} transition={{ duration: 0.18 }}>
       <GlassPanel
         variant="tile"
-        className="h-[168px] px-3.5 pt-4 pb-3 cursor-pointer"
+        className="h-[172px] px-3.5 pt-4 pb-3 cursor-pointer"
         shine
       >
         <div className="flex h-full flex-col items-center text-center">

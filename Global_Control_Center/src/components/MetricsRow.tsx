@@ -1,4 +1,4 @@
-import { Activity, Building2, Clock3, Shield } from 'lucide-react'
+import { Building2, Clock3, Heart, Shield } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { GlassPanel } from './GlassPanel'
 
@@ -16,7 +16,7 @@ const metrics: Metric[] = [
     label: 'System Health',
     value: '100%',
     status: 'ACTIVE',
-    icon: Activity,
+    icon: Heart,
     accent: '#22ff8a',
     glow: 'rgba(34,255,138,0.45)',
   },
@@ -48,7 +48,7 @@ const metrics: Metric[] = [
 
 export function MetricsRow() {
   return (
-    <section className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+    <section className="grid grid-cols-4 gap-3.5">
       {metrics.map((metric) => {
         const Icon = metric.icon
         return (

@@ -28,7 +28,7 @@ export function BottomNavigation() {
   const [active, setActive] = useState('dashboard')
 
   return (
-    <nav className="grid grid-cols-2 md:grid-cols-5 gap-3">
+    <nav className="grid grid-cols-5 gap-3">
       {items.map((item) => {
         const Icon = item.icon
         const isActive = active === item.id

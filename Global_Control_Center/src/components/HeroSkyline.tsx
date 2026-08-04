@@ -26,7 +26,7 @@ export function HeroSkyline() {
         <img
           src={smartCity}
           alt="Futuristic smart city skyline"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
         />
 
         {/* Atmospheric overlays */}
