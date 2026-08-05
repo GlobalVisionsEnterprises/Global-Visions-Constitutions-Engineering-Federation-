@@ -60,19 +60,23 @@ export function MetricsRow() {
           >
             <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
               <div
-                className="flex items-center justify-center shrink-0 icon-glow"
+                className="flex items-center justify-center shrink-0"
                 style={{
                   width: 'calc(var(--u) * 6.5)',
                   height: 'calc(var(--u) * 6.5)',
                   borderRadius: 'calc(var(--u) * 1.4)',
                   color: metric.accent,
-                  background: `linear-gradient(160deg, ${metric.accent}77, rgba(4,12,28,0.55) 60%)`,
-                  border: `1.5px solid ${metric.accent}cc`,
-                  boxShadow: `0 0 20px ${metric.accent}aa, inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 4px rgba(0,0,0,0.4)`,
+                  background: `linear-gradient(160deg, ${metric.accent}45, rgba(4,12,28,0.6) 65%)`,
+                  border: `1.5px solid ${metric.accent}88`,
+                  boxShadow: `0 0 8px ${metric.accent}55, inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 4px rgba(0,0,0,0.4)`,
                 }}
               >
                 <Icon
-                  style={{ width: 'calc(var(--u) * 3.2)', height: 'calc(var(--u) * 3.2)' }}
+                  style={{
+                    width: 'calc(var(--u) * 3.2)',
+                    height: 'calc(var(--u) * 3.2)',
+                    filter: `drop-shadow(0 0 2px ${metric.accent}88)`,
+                  }}
                   color={metric.accent}
                   strokeWidth={1.75}
                 />
@@ -95,7 +99,7 @@ export function MetricsRow() {
                     fontSize: 'calc(var(--u) * 2.8)',
                     letterSpacing: '0.04em',
                     color: metric.accent,
-                    textShadow: `0 0 12px ${metric.accent}99`,
+                    textShadow: `0 0 6px ${metric.accent}66`,
                     marginTop: 2,
                   }}
                 >

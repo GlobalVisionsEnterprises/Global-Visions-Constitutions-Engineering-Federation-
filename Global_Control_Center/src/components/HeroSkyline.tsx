@@ -27,63 +27,53 @@ export function HeroSkyline() {
               'linear-gradient(180deg, rgba(1,4,12,0.72) 0%, rgba(2,6,16,0.35) 40%, rgba(1,4,12,0.78) 100%), radial-gradient(ellipse at 50% 58%, rgba(0,160,220,0.28), transparent 58%)',
           }}
         />
-        <div
-          className="absolute inset-0 opacity-35 mix-blend-screen pointer-events-none"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,0.1) 2px, rgba(0,229,255,0.1) 4px)',
-            animation: 'scan-lines 3s linear infinite',
-          }}
-        />
-
         <motion.div
           className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
           animate={{ rotate: 360 }}
           transition={{ duration: 26, ease: 'linear', repeat: Infinity }}
           style={{
-            width: '32%',
+            width: '30%',
             aspectRatio: '1',
             borderRadius: '50%',
-            border: '2px solid rgba(0,234,255,0.5)',
-            boxShadow: '0 0 50px rgba(0,229,255,0.55), inset 0 0 30px rgba(0,200,255,0.3)',
+            border: '1.5px solid rgba(0,224,250,0.4)',
+            boxShadow: '0 0 26px rgba(0,210,240,0.3), inset 0 0 16px rgba(0,190,240,0.18)',
           }}
         />
         <div
           className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full"
           style={{
-            width: '22%',
+            width: '19%',
             aspectRatio: '1',
-            background: 'radial-gradient(circle, rgba(80,220,255,0.85), rgba(0,120,220,0.25) 50%, transparent 70%)',
-            filter: 'blur(2px)',
-            boxShadow: '0 0 70px rgba(0,210,255,0.85)',
+            background: 'radial-gradient(circle, rgba(110,225,255,0.7), rgba(0,120,220,0.18) 55%, transparent 72%)',
+            filter: 'blur(1.5px)',
+            boxShadow: '0 0 32px rgba(0,200,250,0.4)',
           }}
         />
 
         <div
           className="absolute inset-x-0 flex flex-col items-center text-center px-3"
-          style={{ top: '10%' }}
+          style={{ top: '9%' }}
         >
           <h2
             className="metallic-title metallic-hero"
             style={{
-              fontSize: 'calc(var(--u) * 4)',
-              letterSpacing: '0.16em',
+              fontSize: 'calc(var(--u) * 3.6)',
+              letterSpacing: '0.13em',
               lineHeight: 1.05,
             }}
           >
-            GLOBAL CONTROL CENTER
+            Global Control Center
           </h2>
           <p
-            className="uppercase"
             style={{
-              marginTop: 'calc(var(--u) * 1)',
-              fontSize: 'calc(var(--u) * 1.35)',
-              letterSpacing: '0.18em',
-              color: 'rgba(210, 235, 255, 0.95)',
-              fontWeight: 600,
+              marginTop: 'calc(var(--u) * 0.8)',
+              fontSize: 'calc(var(--u) * 1.1)',
+              letterSpacing: '0.06em',
+              color: 'rgba(210, 235, 255, 0.9)',
+              fontWeight: 500,
             }}
           >
-            SOVEREIGN COMMAND. INTELLIGENT ECOSYSTEM. LIMITLESS POSSIBILITIES.
+            Sovereign Command. Intelligent Ecosystem. Limitless Possibilities.
           </p>
         </div>
 
@@ -95,6 +85,82 @@ export function HeroSkyline() {
             filter: 'blur(12px)',
           }}
         />
+
+        <div
+          className="absolute flex flex-col items-center pointer-events-none"
+          style={{
+            right: '6%',
+            top: '32%',
+            width: '11%',
+            gap: 'calc(var(--u) * 0.35)',
+          }}
+        >
+          <div
+            className="w-full flex flex-col items-center"
+            style={{
+              padding: 'calc(var(--u) * 0.6) calc(var(--u) * 0.3)',
+              borderRadius: 'calc(var(--u) * 0.5)',
+              background: 'linear-gradient(180deg, rgba(0,140,200,0.22), rgba(0,60,110,0.14))',
+              border: '1px solid rgba(0,210,245,0.4)',
+              boxShadow: '0 0 12px rgba(0,190,230,0.25), inset 0 0 8px rgba(0,190,230,0.15)',
+            }}
+          >
+            <span
+              className="font-bold"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1.15)',
+                color: 'rgba(220,245,255,0.95)',
+                letterSpacing: '0.08em',
+              }}
+            >
+              GV
+            </span>
+            <div
+              className="w-full"
+              style={{
+                marginTop: 'calc(var(--u) * 0.3)',
+                height: 1,
+                background: 'rgba(0,210,245,0.3)',
+              }}
+            />
+            {['Global Unity', 'Global Power', 'Global Future'].map((line) => (
+              <span
+                key={line}
+                className="uppercase whitespace-nowrap"
+                style={{
+                  marginTop: 'calc(var(--u) * 0.35)',
+                  fontSize: 'calc(var(--u) * 0.55)',
+                  letterSpacing: '0.05em',
+                  color: 'rgba(200,230,250,0.85)',
+                }}
+              >
+                {line}
+              </span>
+            ))}
+          </div>
+          <div
+            className="rounded-full flex items-center justify-center"
+            style={{
+              width: 'calc(var(--u) * 3.4)',
+              height: 'calc(var(--u) * 3.4)',
+              border: '1px solid rgba(0,210,245,0.45)',
+              background: 'radial-gradient(circle, rgba(0,140,200,0.25), rgba(0,20,45,0.5))',
+              boxShadow: '0 0 10px rgba(0,190,230,0.3)',
+            }}
+          >
+            <span
+              className="font-bold"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1)',
+                color: 'rgba(220,245,255,0.9)',
+              }}
+            >
+              GV
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   )

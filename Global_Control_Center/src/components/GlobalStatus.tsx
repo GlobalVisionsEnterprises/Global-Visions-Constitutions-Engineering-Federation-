@@ -31,18 +31,18 @@ export function GlobalStatus() {
           <div
             className="absolute rounded-full"
             style={{
-              inset: 'calc(var(--u) * -3)',
+              inset: 'calc(var(--u) * -1.6)',
               background:
-                'radial-gradient(circle, rgba(60,235,255,0.55), transparent 68%)',
-              filter: 'blur(7px)',
+                'radial-gradient(circle, rgba(60,215,250,0.32), transparent 68%)',
+              filter: 'blur(5px)',
             }}
           />
           <div
             className="relative h-full w-full overflow-hidden rounded-full"
             style={{
-              border: '1.5px solid rgba(60,240,255,0.7)',
+              border: '1.5px solid rgba(60,220,250,0.55)',
               boxShadow:
-                '0 0 40px rgba(0,229,255,0.7), 0 0 70px rgba(0,200,255,0.3), inset 0 0 20px rgba(0,190,255,0.45)',
+                '0 0 16px rgba(0,210,240,0.4), inset 0 0 12px rgba(0,180,240,0.3)',
             }}
           >
             <motion.img

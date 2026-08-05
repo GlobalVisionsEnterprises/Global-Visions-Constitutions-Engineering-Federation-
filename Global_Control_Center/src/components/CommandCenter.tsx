@@ -149,11 +149,11 @@ export function CommandCenter() {
               strokeWidth={1.8}
             />
             <h3
-              className="uppercase font-semibold"
+              className="uppercase font-semibold whitespace-nowrap"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'calc(var(--u) * 2.2)',
-                letterSpacing: '0.16em',
+                fontSize: 'calc(var(--u) * 1.9)',
+                letterSpacing: '0.08em',
               }}
             >
               Command Center

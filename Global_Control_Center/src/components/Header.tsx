@@ -32,66 +32,72 @@ export function Header() {
   return (
     <header
       className="flex items-center justify-between shrink-0"
-      style={{ gap: 'calc(var(--u) * 2)' }}
+      style={{ gap: 'calc(var(--u) * 1.4)' }}
     >
-      <div className="flex items-center min-w-0" style={{ gap: 'calc(var(--u) * 2.2)' }}>
+      <div
+        className="flex items-center min-w-0"
+        style={{ gap: 'calc(var(--u) * 1.3)' }}
+      >
         <img
           src={gvLogo}
           alt="GV"
           className="rounded-full object-cover shrink-0"
           style={{
-            width: 'calc(var(--u) * 11.8)',
-            height: 'calc(var(--u) * 11.8)',
-            boxShadow:
-              '0 0 22px rgba(0,220,255,0.55), 0 0 8px rgba(240,197,106,0.4)',
-            border: '1.5px solid rgba(210,240,255,0.65)',
+            width: 'calc(var(--u) * 8.6)',
+            height: 'calc(var(--u) * 8.6)',
+            boxShadow: '0 0 10px rgba(0,200,240,0.35)',
+            border: '1.5px solid rgba(200,235,255,0.5)',
           }}
         />
         <div className="min-w-0">
           <h1
-            className="metallic-title leading-none"
+            className="metallic-title leading-none whitespace-nowrap"
             style={{
-              fontSize: 'calc(var(--u) * 3.9)',
-              letterSpacing: '0.16em',
+              fontSize: 'calc(var(--u) * 2.75)',
+              letterSpacing: '0.035em',
             }}
           >
-            GLOBAL VISIONS
+            Global Visions
           </h1>
           <p
-            className="uppercase leading-tight"
+            className="leading-tight whitespace-nowrap overflow-hidden text-ellipsis"
             style={{
-              marginTop: 'calc(var(--u) * 1.1)',
-              fontSize: 'calc(var(--u) * 1.65)',
-              letterSpacing: '0.14em',
+              marginTop: 'calc(var(--u) * 0.5)',
+              fontSize: 'calc(var(--u) * 1)',
+              letterSpacing: '0.01em',
               color: 'var(--muted)',
               fontWeight: 500,
+              maxWidth: '100%',
             }}
           >
-            AUTONOMOUS. INTELLIGENT ECOSYSTEM. LIMITLESS POSSIBILITIES.
+            Autonomous. Intelligent Ecosystem. Limitless Possibilities.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center shrink-0" style={{ gap: 'calc(var(--u) * 2)' }}>
-        <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.6)' }}>
+      <div
+        className="flex items-center shrink-0"
+        style={{ gap: 'calc(var(--u) * 1.3)' }}
+      >
+        <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1)' }}>
           <img
             src={adminAvatar}
             alt="Supreme Admin"
-            className="rounded-full object-cover"
+            className="rounded-full object-cover shrink-0"
             style={{
-              width: 'calc(var(--u) * 9)',
-              height: 'calc(var(--u) * 9)',
-              border: '1.5px solid rgba(0,220,255,0.55)',
-              boxShadow: '0 0 18px rgba(0,200,255,0.45)',
+              width: 'calc(var(--u) * 5.8)',
+              height: 'calc(var(--u) * 5.8)',
+              border: '1.5px solid rgba(0,220,255,0.5)',
+              boxShadow: '0 0 8px rgba(0,200,255,0.3)',
             }}
           />
-          <div className="leading-tight text-right">
+          <div className="leading-tight text-right whitespace-nowrap">
             <div
               className="font-semibold uppercase"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'calc(var(--u) * 1.8)',
-                letterSpacing: '0.12em',
+                fontSize: 'calc(var(--u) * 1.15)',
+                letterSpacing: '0.06em',
                 color: 'var(--silver)',
               }}
             >
@@ -100,10 +106,10 @@ export function Header() {
             <div
               className="uppercase"
               style={{
-                fontSize: 'calc(var(--u) * 1.55)',
-                letterSpacing: '0.14em',
+                fontSize: 'calc(var(--u) * 1)',
+                letterSpacing: '0.08em',
                 color: 'var(--cyan-bright)',
-                marginTop: 2,
+                marginTop: 1,
               }}
             >
               Tier 3 Omni
@@ -112,22 +118,22 @@ export function Header() {
         </div>
 
         <GlassPanel
-          className="text-right"
+          className="text-right shrink-0"
           style={{
-            padding: 'calc(var(--u) * 1.4) calc(var(--u) * 2.2)',
-            minWidth: 'calc(var(--u) * 23)',
-            borderRadius: 'calc(var(--u) * 2.4)',
+            padding: 'calc(var(--u) * 0.85) calc(var(--u) * 1.3)',
+            minWidth: 'calc(var(--u) * 15.5)',
+            borderRadius: 'calc(var(--u) * 1.5)',
           }}
         >
-          <div className="leading-tight">
+          <div className="leading-tight whitespace-nowrap">
             <div
               className="font-bold"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'calc(var(--u) * 2.8)',
-                letterSpacing: '0.06em',
+                fontSize: 'calc(var(--u) * 1.75)',
+                letterSpacing: '0.03em',
                 color: 'var(--cyan-bright)',
-                textShadow: '0 0 14px rgba(0,230,255,0.5)',
+                textShadow: '0 0 8px rgba(0,230,255,0.4)',
               }}
             >
               {now.time}
@@ -135,10 +141,10 @@ export function Header() {
             <div
               className="uppercase"
               style={{
-                fontSize: 'calc(var(--u) * 1.35)',
-                letterSpacing: '0.1em',
+                fontSize: 'calc(var(--u) * 0.85)',
+                letterSpacing: '0.06em',
                 color: 'var(--muted)',
-                marginTop: 2,
+                marginTop: 1,
               }}
             >
               {now.date}
@@ -146,10 +152,10 @@ export function Header() {
             <div
               className="uppercase"
               style={{
-                fontSize: 'calc(var(--u) * 1.2)',
-                letterSpacing: '0.16em',
-                color: 'rgba(160,210,240,0.7)',
-                marginTop: 3,
+                fontSize: 'calc(var(--u) * 0.75)',
+                letterSpacing: '0.1em',
+                color: 'rgba(160,210,240,0.65)',
+                marginTop: 1,
               }}
             >
               System Time
