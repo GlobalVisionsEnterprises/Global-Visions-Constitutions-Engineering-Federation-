@@ -1,21 +1,21 @@
 import { useRef } from 'react'
 import {
   BarChart3,
+  Banknote,
   Bitcoin,
+  BrainCircuit,
   Building2,
-  Cloud,
-  Globe2,
-  GraduationCap,
-  Home,
+  CloudCog,
+  Fingerprint,
+  Hexagon,
   Landmark,
   LayoutGrid,
-  Network,
-  ShieldCheck,
-  Store,
-  Tractor,
-  Truck,
-  Wallet,
-  Waves,
+  LineChart,
+  MonitorSmartphone,
+  RadioTower,
+  SatelliteDish,
+  Server,
+  Shield,
 } from 'lucide-react'
 import { GlassPanel } from './GlassPanel'
 import { CommandTile, type CommandApp } from './CommandTile'
@@ -23,116 +23,109 @@ import { ScrollRail } from './ScrollRail'
 
 const apps: CommandApp[] = [
   {
-    id: 'cloud',
-    title: 'Cloud Services',
-    description: 'Deploy and orchestrate sovereign cloud infrastructure worldwide.',
-    icon: Cloud,
+    id: 'cloud-ops',
+    title: 'Cloud Operations',
+    description: 'Cloud deployment and orchestration.',
+    icon: CloudCog,
     color: '#5ef6ff',
   },
   {
-    id: 'network',
-    title: 'Global Network',
-    description: 'Monitor mesh latency, peering routes, and uplink integrity.',
-    icon: Network,
+    id: 'broadcast',
+    title: 'Global Broadcast',
+    description: 'Manage worldwide communications and announcements.',
+    icon: RadioTower,
     color: '#6ea8ff',
   },
   {
-    id: 'realty',
-    title: 'Global Realty',
-    description: 'Track portfolio properties, valuations, and occupancy signals.',
-    icon: Home,
+    id: 'cloud-bank',
+    title: 'Global Cloud Bank',
+    description: 'Cloud-based financial infrastructure.',
+    icon: Building2,
     color: '#7dffb2',
   },
   {
-    id: 'trade',
-    title: 'Global Trade Market',
-    description: 'Execute cross-border trade flows and market intelligence.',
-    icon: Globe2,
-    color: '#4fd1ff',
+    id: 'stablecoins',
+    title: 'Global StableCoins',
+    description: 'Digital Reserve Infrastructure.',
+    icon: Banknote,
+    color: '#f0c56a',
   },
   {
-    id: 'banking',
-    title: 'Global Banking',
-    description: 'Oversee treasury rails, liquidity pools, and settlement.',
+    id: 'treasury',
+    title: 'Global Treasury',
+    description: 'Financial Command & Management',
     icon: Landmark,
     color: '#f0c56a',
   },
   {
     id: 'crypto',
-    title: 'Crypto Exchange',
-    description: 'Manage digital asset desks, custody, and risk envelopes.',
+    title: 'Global Crypto Assets',
+    description: 'Digital Asset Management',
     icon: Bitcoin,
     color: '#ffb84d',
   },
   {
-    id: 'security',
-    title: 'Cyber Security',
-    description: 'Active threat defense, audits, and perimeter enforcement.',
-    icon: ShieldCheck,
-    color: '#b56cff',
-  },
-  {
-    id: 'analytics',
-    title: 'Analytics Hub',
-    description: 'Live KPI fusion across assets, capital, and operations.',
-    icon: BarChart3,
+    id: 'cmgl',
+    title: 'CMGL Review Console',
+    description: 'Systems control Console',
+    icon: MonitorSmartphone,
     color: '#5ef6ff',
   },
   {
-    id: 'logistics',
-    title: 'Logistics Grid',
-    description: 'Coordinate fleets, freight corridors, and delivery nodes.',
-    icon: Truck,
-    color: '#7ec8ff',
-  },
-  {
-    id: 'agri',
-    title: 'Agri Systems',
-    description: 'Smart farms, yield forecasts, and resource optimization.',
-    icon: Tractor,
-    color: '#68e89a',
-  },
-  {
-    id: 'marine',
-    title: 'Marine Ops',
-    description: 'Vessel telemetry, ports, and oceanic supply channels.',
-    icon: Waves,
-    color: '#3ecbff',
-  },
-  {
-    id: 'education',
-    title: 'Edu Network',
-    description: 'Federated learning platforms and institutional portals.',
-    icon: GraduationCap,
+    id: 'identity',
+    title: 'Global Identity',
+    description: 'Identity verification and authorization.',
+    icon: Fingerprint,
     color: '#9ad0ff',
   },
   {
-    id: 'commerce',
-    title: 'Commerce OS',
-    description: 'Merchant rails, catalogs, and conversion intelligence.',
-    icon: Store,
-    color: '#ff9a3c',
+    id: 'finance',
+    title: 'Financial Operations',
+    description: 'Enterprise financial administration.',
+    icon: BarChart3,
+    color: '#68e89a',
   },
   {
-    id: 'capital',
-    title: 'Capital Desk',
-    description: 'Venture allocations, deal flow, and portfolio health.',
-    icon: Wallet,
-    color: '#f0c56a',
+    id: 'security',
+    title: 'Global Security Center',
+    description: 'Cybersecurity and threat monitoring.',
+    icon: Shield,
+    color: '#b56cff',
   },
   {
     id: 'infra',
-    title: 'Infra Assets',
-    description: 'Critical facilities, energy nodes, and smart campuses.',
-    icon: Building2,
+    title: 'Infrastructure Management',
+    description: 'Infrastructure monitoring and control.',
+    icon: Server,
     color: '#6ea8ff',
   },
   {
-    id: 'grid',
-    title: 'Command Grid',
-    description: 'Unified operator surface for mission-critical controls.',
-    icon: LayoutGrid,
+    id: 'comms',
+    title: 'Communications',
+    description: 'Internal and external communications.',
+    icon: SatelliteDish,
+    color: '#3ecbff',
+  },
+  {
+    id: 'analytics',
+    title: 'Analytics Intelligence',
+    description: 'System insights and intelligence.',
+    icon: LineChart,
     color: '#5ef6ff',
+  },
+  {
+    id: 'innovation',
+    title: 'Global Visions Innovation Center',
+    description: 'Design future systems and intelligent engineering.',
+    icon: BrainCircuit,
+    color: '#b56cff',
+  },
+  {
+    id: 'payments',
+    title: 'Payment Infrastructure',
+    description: 'Global payment ecosystem.',
+    icon: Hexagon,
+    color: '#ff9a3c',
   },
 ]
 
@@ -140,43 +133,78 @@ export function CommandCenter() {
   const gridRef = useRef<HTMLDivElement>(null)
 
   return (
-    <GlassPanel className="px-4 py-3.5" breathing>
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2.5">
-          <LayoutGrid size={18} color="var(--cyan-bright)" strokeWidth={1.8} />
-          <h3
-            className="text-[15px] font-semibold uppercase tracking-[0.16em]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Command Center
-          </h3>
-        </div>
-        <button
-          type="button"
-          className="glass glass-btn px-3 py-1.5 text-[11px] uppercase tracking-[0.16em]"
-          style={{
-            color: 'var(--cyan-bright)',
-            fontFamily: 'var(--font-display)',
-            borderRadius: 10,
-          }}
-        >
-          <span className="relative z-[1]">View All</span>
-        </button>
-      </div>
-
-      <div className="flex gap-3 items-stretch" style={{ height: 360 }}>
+    <GlassPanel
+      className="flex-1 min-h-0 breathing"
+      style={{ padding: 'calc(var(--u) * 1.2)' }}
+    >
+      <div className="flex h-full flex-col min-h-0">
         <div
-          id="command-grid"
-          ref={gridRef}
-          className="no-scrollbar flex-1 overflow-y-auto pr-1"
+          className="flex items-center justify-between shrink-0"
+          style={{ marginBottom: 'calc(var(--u) * 1)' }}
         >
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 pb-1">
-            {apps.map((app) => (
-              <CommandTile key={app.id} app={app} />
-            ))}
+          <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
+            <LayoutGrid
+              style={{ width: 'calc(var(--u) * 3)', height: 'calc(var(--u) * 3)' }}
+              color="var(--cyan-bright)"
+              strokeWidth={1.8}
+            />
+            <h3
+              className="uppercase font-semibold whitespace-nowrap"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1.9)',
+                letterSpacing: '0.08em',
+              }}
+            >
+              Command Center
+            </h3>
+          </div>
+          <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
+            <button
+              type="button"
+              className="glass glass-btn uppercase"
+              style={{
+                padding: 'calc(var(--u) * 1) calc(var(--u) * 2)',
+                fontSize: 'calc(var(--u) * 1.4)',
+                letterSpacing: '0.12em',
+                color: 'var(--cyan-bright)',
+                fontFamily: 'var(--font-display)',
+                borderRadius: 'calc(var(--u) * 2)',
+              }}
+            >
+              <span className="relative z-[1]">View All</span>
+            </button>
+            <LayoutGrid
+              style={{ width: 'calc(var(--u) * 2.6)', height: 'calc(var(--u) * 2.6)' }}
+              color="var(--cyan-bright)"
+              strokeWidth={1.8}
+            />
           </div>
         </div>
-        <ScrollRail containerRef={gridRef} />
+
+        <div
+          className="flex items-stretch flex-1 min-h-0"
+          style={{ gap: 'calc(var(--u) * 1)' }}
+        >
+          <div
+            id="command-grid"
+            ref={gridRef}
+            className="no-scrollbar flex-1 overflow-y-auto min-h-0"
+          >
+            <div
+              className="grid grid-cols-4"
+              style={{
+                gap: 'calc(var(--u) * 1)',
+                gridAutoRows: 'calc(var(--u) * 15.5)',
+              }}
+            >
+              {apps.map((app) => (
+                <CommandTile key={app.id} app={app} />
+              ))}
+            </div>
+          </div>
+          <ScrollRail containerRef={gridRef} />
+        </div>
       </div>
     </GlassPanel>
   )

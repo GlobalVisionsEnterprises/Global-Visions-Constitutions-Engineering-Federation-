@@ -10,48 +10,63 @@ export type CommandApp = {
   color: string
 }
 
-type CommandTileProps = {
-  app: CommandApp
-}
-
-export function CommandTile({ app }: CommandTileProps) {
+export function CommandTile({ app }: { app: CommandApp }) {
   const Icon = app.icon
 
   return (
-    <motion.div whileHover={{ y: -3, scale: 1.015 }} transition={{ duration: 0.18 }}>
+    <motion.div whileHover={{ y: -1, scale: 1.015 }} transition={{ duration: 0.12 }} className="h-full">
       <GlassPanel
         variant="tile"
-        className="h-[168px] px-3.5 pt-4 pb-3 cursor-pointer"
-        shine
+        className="h-full cursor-pointer"
+        style={{ padding: 'calc(var(--u) * 0.9) calc(var(--u) * 0.7)' }}
       >
-        <div className="flex h-full flex-col items-center text-center">
+        <div className="flex h-full flex-col items-center justify-between text-center">
           <div
-            className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-xl"
+            className="flex items-center justify-center shrink-0"
             style={{
-              background: `radial-gradient(circle at 30% 25%, ${app.color}55, rgba(8,20,40,0.35))`,
-              boxShadow: `0 0 18px ${app.color}55`,
+              width: 'calc(var(--u) * 7.4)',
+              height: 'calc(var(--u) * 7.4)',
+              borderRadius: 'calc(var(--u) * 1.1)',
+              color: app.color,
+              background: `linear-gradient(155deg, ${app.color}22, rgba(3,10,22,0.5))`,
+              border: `1px solid ${app.color}55`,
             }}
           >
-            <Icon size={28} color={app.color} strokeWidth={1.6} />
+            <Icon
+              style={{
+                width: 'calc(var(--u) * 3.9)',
+                height: 'calc(var(--u) * 3.9)',
+                filter: `drop-shadow(0 0 3px ${app.color}99)`,
+              }}
+              color={app.color}
+              strokeWidth={1.6}
+            />
           </div>
 
-          <h3
-            className="text-[13px] font-semibold uppercase tracking-[0.08em] leading-tight"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--white)' }}
-          >
-            {app.title}
-          </h3>
-
-          <p
-            className="mt-1.5 text-[11px] leading-[1.25] px-1 line-clamp-2"
-            style={{ color: 'rgba(200, 225, 245, 0.78)' }}
-          >
-            {app.description}
-          </p>
-
-          <div className="mt-auto pt-2 flex justify-center">
-            <span className="led-dot" />
+          <div className="flex flex-col items-center w-full" style={{ gap: 'calc(var(--u) * 0.25)' }}>
+            <h3
+              className="font-bold leading-tight w-full"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1.05)',
+                letterSpacing: '0.01em',
+                color: 'var(--white)',
+              }}
+            >
+              {app.title}
+            </h3>
+            <p
+              className="leading-tight line-clamp-2 w-full"
+              style={{
+                fontSize: 'calc(var(--u) * 0.82)',
+                color: 'rgba(170, 200, 225, 0.72)',
+              }}
+            >
+              {app.description}
+            </p>
           </div>
+
+          <span className="led-dot shrink-0" />
         </div>
       </GlassPanel>
     </motion.div>

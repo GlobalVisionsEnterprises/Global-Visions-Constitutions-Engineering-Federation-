@@ -3,102 +3,162 @@ import gvLogo from '../assets/gv-logo.png'
 import adminAvatar from '../assets/admin-avatar.png'
 import { GlassPanel } from './GlassPanel'
 
-function formatSystemTime(date: Date) {
-  const datePart = date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
-  })
-  const timePart = date.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true,
-  })
-  return { datePart, timePart }
+function formatNow(date: Date) {
+  return {
+    time: date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    }),
+    date: date
+      .toLocaleDateString('en-US', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric',
+      })
+      .toUpperCase(),
+  }
 }
 
 export function Header() {
-  const [now, setNow] = useState(() => formatSystemTime(new Date()))
+  const [now, setNow] = useState(() => formatNow(new Date()))
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setNow(formatSystemTime(new Date()))
-    }, 1000)
+    const id = window.setInterval(() => setNow(formatNow(new Date())), 1000)
     return () => window.clearInterval(id)
   }, [])
 
   return (
-    <header className="flex items-center justify-between gap-4">
-      <div className="flex items-center gap-3.5 min-w-0">
-        <div className="relative h-[58px] w-[58px] shrink-0">
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{
-              boxShadow:
-                '0 0 18px rgba(0,229,255,0.45), inset 0 0 12px rgba(255,255,255,0.25)',
-            }}
-          />
-          <img
-            src={gvLogo}
-            alt="GV"
-            className="relative h-full w-full rounded-full object-cover border border-cyan-300/50"
-          />
-        </div>
+    <header
+      className="flex items-center justify-between shrink-0"
+      style={{ gap: 'calc(var(--u) * 1.4)' }}
+    >
+      <div
+        className="flex items-center min-w-0"
+        style={{ gap: 'calc(var(--u) * 1.3)' }}
+      >
+        <img
+          src={gvLogo}
+          alt="GV"
+          className="rounded-full object-cover shrink-0"
+          style={{
+            width: 'calc(var(--u) * 8.6)',
+            height: 'calc(var(--u) * 8.6)',
+            boxShadow: '0 0 10px rgba(0,200,240,0.35)',
+            border: '1.5px solid rgba(200,235,255,0.5)',
+          }}
+        />
         <div className="min-w-0">
-          <h1 className="metallic-title text-[22px] leading-none tracking-[0.12em]">
-            GLOBAL VISIONS
+          <h1
+            className="metallic-title leading-none whitespace-nowrap"
+            style={{
+              fontSize: 'calc(var(--u) * 2.75)',
+              letterSpacing: '0.035em',
+            }}
+          >
+            Global Visions
           </h1>
           <p
-            className="mt-1.5 text-[11px] uppercase tracking-[0.18em] truncate"
-            style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }}
+            className="leading-tight whitespace-nowrap overflow-hidden text-ellipsis"
+            style={{
+              marginTop: 'calc(var(--u) * 0.5)',
+              fontSize: 'calc(var(--u) * 1)',
+              letterSpacing: '0.01em',
+              color: 'var(--muted)',
+              fontWeight: 500,
+              maxWidth: '100%',
+            }}
           >
-            Offering High-Tech Venture Capital Investments.
+            Autonomous. Intelligent Ecosystem. Limitless Possibilities.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="relative h-[46px] w-[46px]">
-            <img
-              src={adminAvatar}
-              alt="Supreme Admin"
-              className="h-full w-full rounded-full object-cover border border-cyan-300/40"
-              style={{
-                boxShadow: '0 0 14px rgba(0,200,255,0.35)',
-              }}
-            />
-          </div>
-          <div className="text-right leading-tight">
+      <div
+        className="flex items-center shrink-0"
+        style={{ gap: 'calc(var(--u) * 1.3)' }}
+      >
+        <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1)' }}>
+          <img
+            src={adminAvatar}
+            alt="Supreme Admin"
+            className="rounded-full object-cover shrink-0"
+            style={{
+              width: 'calc(var(--u) * 5.8)',
+              height: 'calc(var(--u) * 5.8)',
+              border: '1.5px solid rgba(0,220,255,0.5)',
+              boxShadow: '0 0 8px rgba(0,200,255,0.3)',
+            }}
+          />
+          <div className="leading-tight text-right whitespace-nowrap">
             <div
-              className="text-[13px] font-semibold tracking-[0.14em] uppercase"
-              style={{ fontFamily: 'var(--font-display)', color: 'var(--silver)' }}
+              className="font-semibold uppercase"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1.15)',
+                letterSpacing: '0.06em',
+                color: 'var(--silver)',
+              }}
             >
               Supreme Admin
             </div>
             <div
-              className="text-[11px] tracking-[0.16em] uppercase mt-0.5"
-              style={{ color: 'var(--cyan-bright)' }}
+              className="uppercase"
+              style={{
+                fontSize: 'calc(var(--u) * 1)',
+                letterSpacing: '0.08em',
+                color: 'var(--cyan-bright)',
+                marginTop: 1,
+              }}
             >
               Tier 3 Omni
             </div>
           </div>
         </div>
 
-        <GlassPanel className="px-3.5 py-2 min-w-[126px]" breathing>
-          <div className="text-right leading-tight">
+        <GlassPanel
+          className="text-right shrink-0"
+          style={{
+            padding: 'calc(var(--u) * 0.85) calc(var(--u) * 1.3)',
+            minWidth: 'calc(var(--u) * 15.5)',
+            borderRadius: 'calc(var(--u) * 1.5)',
+          }}
+        >
+          <div className="leading-tight whitespace-nowrap">
             <div
-              className="text-[11px] tracking-[0.12em] uppercase"
-              style={{ color: 'var(--text-muted)' }}
+              className="font-bold"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1.75)',
+                letterSpacing: '0.03em',
+                color: 'var(--cyan-bright)',
+                textShadow: '0 0 8px rgba(0,230,255,0.4)',
+              }}
             >
-              {now.datePart}
+              {now.time}
             </div>
             <div
-              className="text-[13px] font-semibold tracking-[0.08em] mt-0.5"
-              style={{ fontFamily: 'var(--font-display)', color: 'var(--cyan-bright)' }}
+              className="uppercase"
+              style={{
+                fontSize: 'calc(var(--u) * 0.85)',
+                letterSpacing: '0.06em',
+                color: 'var(--muted)',
+                marginTop: 1,
+              }}
             >
-              {now.timePart}
+              {now.date}
+            </div>
+            <div
+              className="uppercase"
+              style={{
+                fontSize: 'calc(var(--u) * 0.75)',
+                letterSpacing: '0.1em',
+                color: 'rgba(160,210,240,0.65)',
+                marginTop: 1,
+              }}
+            >
+              System Time
             </div>
           </div>
         </GlassPanel>
