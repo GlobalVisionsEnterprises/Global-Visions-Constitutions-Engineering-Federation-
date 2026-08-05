@@ -3,23 +3,59 @@ import { GlassPanel } from './GlassPanel'
 
 export function BottomUtilityBar() {
   return (
-    <GlassPanel className="px-4 py-1.5 shrink-0" style={{ borderRadius: 10 }}>
+    <GlassPanel
+      className="shrink-0"
+      style={{
+        padding: 'calc(var(--u) * 1.4) calc(var(--u) * 4)',
+        borderRadius: 'calc(var(--u) * 2.2)',
+      }}
+    >
       <div className="flex items-center justify-between">
-        <button type="button" className="flex h-7 w-7 items-center justify-center" aria-label="Menu">
-          <Menu size={14} color="var(--cyan-bright)" strokeWidth={1.8} />
-        </button>
-        <button type="button" className="flex h-7 w-7 items-center justify-center" aria-label="Search">
-          <Search size={14} color="var(--cyan-bright)" strokeWidth={1.8} />
+        <button
+          type="button"
+          className="flex items-center justify-center"
+          style={{ width: 'calc(var(--u) * 7)', height: 'calc(var(--u) * 7)' }}
+          aria-label="Menu"
+        >
+          <Menu
+            style={{ width: 'calc(var(--u) * 3.2)', height: 'calc(var(--u) * 3.2)' }}
+            color="var(--cyan-bright)"
+            strokeWidth={1.8}
+          />
         </button>
         <button
           type="button"
-          className="relative flex h-7 w-7 items-center justify-center"
+          className="flex items-center justify-center"
+          style={{ width: 'calc(var(--u) * 7)', height: 'calc(var(--u) * 7)' }}
+          aria-label="Search"
+        >
+          <Search
+            style={{ width: 'calc(var(--u) * 3.2)', height: 'calc(var(--u) * 3.2)' }}
+            color="var(--cyan-bright)"
+            strokeWidth={1.8}
+          />
+        </button>
+        <button
+          type="button"
+          className="relative flex items-center justify-center"
+          style={{ width: 'calc(var(--u) * 7)', height: 'calc(var(--u) * 7)' }}
           aria-label="Notifications"
         >
-          <Bell size={14} color="var(--cyan-bright)" strokeWidth={1.8} />
+          <Bell
+            style={{ width: 'calc(var(--u) * 3.2)', height: 'calc(var(--u) * 3.2)' }}
+            color="var(--cyan-bright)"
+            strokeWidth={1.8}
+          />
           <span
-            className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full"
-            style={{ background: '#ff5d5d', boxShadow: '0 0 6px rgba(255,93,93,0.8)' }}
+            className="absolute rounded-full"
+            style={{
+              top: 'calc(var(--u) * 1.2)',
+              right: 'calc(var(--u) * 1.2)',
+              width: 'calc(var(--u) * 1.4)',
+              height: 'calc(var(--u) * 1.4)',
+              background: '#ff5d5d',
+              boxShadow: '0 0 8px rgba(255,93,93,0.85)',
+            }}
           />
         </button>
       </div>

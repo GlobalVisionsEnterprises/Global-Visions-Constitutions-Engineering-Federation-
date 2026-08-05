@@ -28,7 +28,10 @@ export function BottomNavigation() {
   const [active, setActive] = useState('dashboard')
 
   return (
-    <nav className="grid grid-cols-5 gap-1.5 shrink-0">
+    <nav
+      className="grid grid-cols-5 shrink-0"
+      style={{ gap: 'calc(var(--u) * 1.5)' }}
+    >
       {items.map((item) => {
         const Icon = item.icon
         const isActive = active === item.id
@@ -38,20 +41,25 @@ export function BottomNavigation() {
             as="button"
             variant="button"
             active={isActive}
-            className="px-1 py-1.5 min-h-[40px]"
-            style={{ borderRadius: 10 }}
+            style={{
+              padding: 'calc(var(--u) * 1.6) calc(var(--u) * 1)',
+              minHeight: 'calc(var(--u) * 11)',
+              borderRadius: 'calc(var(--u) * 2.4)',
+            }}
             onClick={() => setActive(item.id)}
           >
-            <div className="flex h-full flex-col items-center justify-center gap-0.5">
+            <div className="flex h-full flex-col items-center justify-center" style={{ gap: 'calc(var(--u) * 0.7)' }}>
               <Icon
-                size={12}
+                style={{ width: 'calc(var(--u) * 3)', height: 'calc(var(--u) * 3)' }}
                 strokeWidth={1.8}
                 color={item.danger ? '#ff5d5d' : isActive ? 'var(--cyan-bright)' : 'var(--silver)'}
               />
               <span
-                className="text-[5.5px] uppercase tracking-[0.04em] font-semibold text-center leading-tight"
+                className="uppercase font-semibold text-center leading-tight"
                 style={{
                   fontFamily: 'var(--font-display)',
+                  fontSize: 'calc(var(--u) * 1.15)',
+                  letterSpacing: '0.06em',
                   color: item.danger
                     ? '#ff8f8f'
                     : isActive

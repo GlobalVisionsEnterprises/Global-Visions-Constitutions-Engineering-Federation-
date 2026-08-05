@@ -74,8 +74,7 @@ const apps: CommandApp[] = [
   {
     id: 'identity',
     title: 'Global Identity',
-    description:
-      'Identity verification and authorization and identify management and control and storage.',
+    description: 'Identity verification and authorization.',
     icon: Fingerprint,
     color: '#9ad0ff',
   },
@@ -134,41 +133,71 @@ export function CommandCenter() {
   const gridRef = useRef<HTMLDivElement>(null)
 
   return (
-    <GlassPanel className="px-2 py-1.5 flex-1 min-h-0 breathing">
+    <GlassPanel
+      className="flex-1 min-h-0 breathing"
+      style={{ padding: 'calc(var(--u) * 2)' }}
+    >
       <div className="flex h-full flex-col min-h-0">
-        <div className="flex items-center justify-between mb-1.5 shrink-0">
-          <div className="flex items-center gap-1.5">
-            <LayoutGrid size={12} color="var(--cyan-bright)" strokeWidth={1.8} />
+        <div
+          className="flex items-center justify-between shrink-0"
+          style={{ marginBottom: 'calc(var(--u) * 1.6)' }}
+        >
+          <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
+            <LayoutGrid
+              style={{ width: 'calc(var(--u) * 3)', height: 'calc(var(--u) * 3)' }}
+              color="var(--cyan-bright)"
+              strokeWidth={1.8}
+            />
             <h3
-              className="text-[9px] font-semibold uppercase tracking-[0.14em]"
-              style={{ fontFamily: 'var(--font-display)' }}
+              className="uppercase font-semibold"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 2.2)',
+                letterSpacing: '0.16em',
+              }}
             >
               Command Center
             </h3>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
             <button
               type="button"
-              className="glass glass-btn px-2 py-0.5 text-[7px] uppercase tracking-[0.12em]"
+              className="glass glass-btn uppercase"
               style={{
+                padding: 'calc(var(--u) * 1) calc(var(--u) * 2)',
+                fontSize: 'calc(var(--u) * 1.4)',
+                letterSpacing: '0.12em',
                 color: 'var(--cyan-bright)',
                 fontFamily: 'var(--font-display)',
-                borderRadius: 8,
+                borderRadius: 'calc(var(--u) * 2)',
               }}
             >
               <span className="relative z-[1]">View All</span>
             </button>
-            <LayoutGrid size={11} color="var(--cyan-bright)" strokeWidth={1.8} />
+            <LayoutGrid
+              style={{ width: 'calc(var(--u) * 2.6)', height: 'calc(var(--u) * 2.6)' }}
+              color="var(--cyan-bright)"
+              strokeWidth={1.8}
+            />
           </div>
         </div>
 
-        <div className="flex gap-1.5 items-stretch flex-1 min-h-0">
+        <div
+          className="flex items-stretch flex-1 min-h-0"
+          style={{ gap: 'calc(var(--u) * 1.6)' }}
+        >
           <div
             id="command-grid"
             ref={gridRef}
             className="no-scrollbar flex-1 overflow-y-auto min-h-0"
           >
-            <div className="grid grid-cols-4 gap-1.5 auto-rows-[72px]">
+            <div
+              className="grid grid-cols-4"
+              style={{
+                gap: 'calc(var(--u) * 1.8)',
+                gridAutoRows: 'calc(var(--u) * 22)',
+              }}
+            >
               {apps.map((app) => (
                 <CommandTile key={app.id} app={app} />
               ))}

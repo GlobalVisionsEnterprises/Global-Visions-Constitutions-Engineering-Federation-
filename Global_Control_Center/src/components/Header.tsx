@@ -30,71 +30,127 @@ export function Header() {
   }, [])
 
   return (
-    <header className="flex items-start justify-between gap-2 shrink-0">
-      <div className="flex items-center gap-2 min-w-0">
+    <header
+      className="flex items-center justify-between shrink-0"
+      style={{ gap: 'calc(var(--u) * 2)' }}
+    >
+      <div className="flex items-center min-w-0" style={{ gap: 'calc(var(--u) * 2.2)' }}>
         <img
           src={gvLogo}
           alt="GV"
-          className="h-[42px] w-[42px] rounded-full object-cover shrink-0"
+          className="rounded-full object-cover shrink-0"
           style={{
-            boxShadow: '0 0 14px rgba(0,220,255,0.45), 0 0 4px rgba(240,197,106,0.35)',
-            border: '1px solid rgba(180,220,255,0.45)',
+            width: 'calc(var(--u) * 11)',
+            height: 'calc(var(--u) * 11)',
+            boxShadow:
+              '0 0 18px rgba(0,220,255,0.5), 0 0 6px rgba(240,197,106,0.35)',
+            border: '1.5px solid rgba(200,235,255,0.55)',
           }}
         />
         <div className="min-w-0">
-          <h1 className="metallic-title text-[13px] leading-none tracking-[0.12em]">
+          <h1
+            className="metallic-title leading-none"
+            style={{
+              fontSize: 'calc(var(--u) * 3.6)',
+              letterSpacing: '0.16em',
+            }}
+          >
             GLOBAL VISIONS
           </h1>
           <p
-            className="mt-1 text-[7.5px] uppercase tracking-[0.08em] leading-tight"
-            style={{ color: 'var(--muted)', fontWeight: 600 }}
+            className="uppercase leading-tight"
+            style={{
+              marginTop: 'calc(var(--u) * 1.1)',
+              fontSize: 'calc(var(--u) * 1.55)',
+              letterSpacing: '0.14em',
+              color: 'var(--muted)',
+              fontWeight: 500,
+            }}
           >
             Autonomous. Intelligent Ecosystem. Limitless Possibilities.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
-        <div className="flex items-center gap-1.5">
+      <div className="flex items-center shrink-0" style={{ gap: 'calc(var(--u) * 2)' }}>
+        <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.6)' }}>
           <img
             src={adminAvatar}
             alt="Supreme Admin"
-            className="h-[34px] w-[34px] rounded-full object-cover"
+            className="rounded-full object-cover"
             style={{
-              border: '1px solid rgba(0,220,255,0.4)',
-              boxShadow: '0 0 10px rgba(0,200,255,0.35)',
+              width: 'calc(var(--u) * 8.5)',
+              height: 'calc(var(--u) * 8.5)',
+              border: '1.5px solid rgba(0,220,255,0.5)',
+              boxShadow: '0 0 14px rgba(0,200,255,0.4)',
             }}
           />
           <div className="leading-tight text-right">
             <div
-              className="text-[8px] font-semibold tracking-[0.1em] uppercase"
-              style={{ fontFamily: 'var(--font-display)', color: 'var(--silver)' }}
+              className="font-semibold uppercase"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 1.7)',
+                letterSpacing: '0.12em',
+                color: 'var(--silver)',
+              }}
             >
               Supreme Admin
             </div>
             <div
-              className="text-[7.5px] tracking-[0.12em] uppercase"
-              style={{ color: 'var(--cyan-bright)' }}
+              className="uppercase"
+              style={{
+                fontSize: 'calc(var(--u) * 1.45)',
+                letterSpacing: '0.14em',
+                color: 'var(--cyan-bright)',
+                marginTop: 2,
+              }}
             >
               Tier 3 Omni
             </div>
           </div>
         </div>
 
-        <GlassPanel className="px-2 py-1 min-w-[88px]" style={{ borderRadius: 10 }}>
-          <div className="text-right leading-tight">
+        <GlassPanel
+          className="text-right"
+          style={{
+            padding: 'calc(var(--u) * 1.4) calc(var(--u) * 2.2)',
+            minWidth: 'calc(var(--u) * 22)',
+            borderRadius: 'calc(var(--u) * 2.4)',
+          }}
+        >
+          <div className="leading-tight">
             <div
-              className="text-[11px] font-bold tracking-[0.04em]"
-              style={{ fontFamily: 'var(--font-display)', color: 'var(--cyan-bright)' }}
+              className="font-bold"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'calc(var(--u) * 2.6)',
+                letterSpacing: '0.06em',
+                color: 'var(--cyan-bright)',
+                textShadow: '0 0 12px rgba(0,230,255,0.45)',
+              }}
             >
               {now.time}
             </div>
-            <div className="text-[7px] tracking-[0.08em] uppercase" style={{ color: 'var(--muted)' }}>
+            <div
+              className="uppercase"
+              style={{
+                fontSize: 'calc(var(--u) * 1.35)',
+                letterSpacing: '0.1em',
+                color: 'var(--muted)',
+                marginTop: 2,
+              }}
+            >
               {now.date}
             </div>
             <div
-              className="text-[6.5px] tracking-[0.14em] uppercase mt-0.5"
-              style={{ color: 'rgba(150,200,230,0.7)' }}
+              className="uppercase"
+              style={{
+                fontSize: 'calc(var(--u) * 1.2)',
+                letterSpacing: '0.16em',
+                color: 'rgba(160,210,240,0.7)',
+                marginTop: 3,
+              }}
             >
               System Time
             </div>

@@ -15,7 +15,14 @@ export default function App() {
       <HeroSkyline />
       <MetricsRow />
       <CommandCenter />
-      <section className="grid grid-cols-[0.85fr_1.15fr] gap-1.5 shrink-0" style={{ height: 140 }}>
+      <section
+        className="grid shrink-0"
+        style={{
+          gridTemplateColumns: '0.88fr 1.12fr',
+          gap: 'calc(var(--u) * 1.6)',
+          height: 'calc(var(--u) * 34)',
+        }}
+      >
         <GlobalStatus />
         <SystemMetrics />
       </section>

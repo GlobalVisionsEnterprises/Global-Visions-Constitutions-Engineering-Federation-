@@ -43,40 +43,72 @@ const metrics: Metric[] = [
 
 export function MetricsRow() {
   return (
-    <section className="grid grid-cols-4 gap-1.5 shrink-0">
+    <section
+      className="grid grid-cols-4 shrink-0"
+      style={{ gap: 'calc(var(--u) * 1.6)' }}
+    >
       {metrics.map((metric) => {
         const Icon = metric.icon
         return (
-          <GlassPanel key={metric.label} className="px-1 py-1.5 breathing" style={{ borderRadius: 11 }}>
-            <div className="flex items-center gap-1">
+          <GlassPanel
+            key={metric.label}
+            className="breathing"
+            style={{
+              padding: 'calc(var(--u) * 2)',
+              borderRadius: 'var(--radius-sm)',
+            }}
+          >
+            <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.8)' }}>
               <div
-                className="flex h-6 w-6 items-center justify-center rounded-md shrink-0"
+                className="flex items-center justify-center shrink-0"
                 style={{
-                  background: `linear-gradient(160deg, ${metric.accent}44, rgba(8,20,40,0.35))`,
-                  border: `1px solid ${metric.accent}99`,
-                  boxShadow: `0 0 10px ${metric.accent}55`,
+                  width: 'calc(var(--u) * 8)',
+                  height: 'calc(var(--u) * 8)',
+                  borderRadius: 'calc(var(--u) * 2)',
+                  background: `linear-gradient(160deg, ${metric.accent}55, rgba(8,20,40,0.35))`,
+                  border: `1.5px solid ${metric.accent}aa`,
+                  boxShadow: `0 0 16px ${metric.accent}66, inset 0 1px 0 rgba(255,255,255,0.25)`,
                 }}
               >
-                <Icon size={12} color={metric.accent} strokeWidth={1.9} />
+                <Icon
+                  size={undefined}
+                  style={{ width: 'calc(var(--u) * 3.8)', height: 'calc(var(--u) * 3.8)' }}
+                  color={metric.accent}
+                  strokeWidth={1.8}
+                />
               </div>
               <div className="min-w-0 leading-[1.05]">
                 <div
-                  className="text-[5.5px] uppercase tracking-[0.04em]"
-                  style={{ color: 'var(--muted)' }}
+                  className="uppercase"
+                  style={{
+                    fontSize: 'calc(var(--u) * 1.35)',
+                    letterSpacing: '0.08em',
+                    color: 'var(--muted)',
+                  }}
                 >
                   {metric.label}
                 </div>
                 <div
-                  className="text-[9px] font-bold tracking-wide"
+                  className="font-bold"
                   style={{
                     fontFamily: 'var(--font-display)',
+                    fontSize: 'calc(var(--u) * 3.2)',
+                    letterSpacing: '0.04em',
                     color: metric.accent,
-                    textShadow: `0 0 8px ${metric.accent}88`,
+                    textShadow: `0 0 12px ${metric.accent}99`,
+                    marginTop: 2,
                   }}
                 >
                   {metric.value}
                 </div>
-                <div className="text-[5.5px] uppercase tracking-[0.08em] status-green font-semibold">
+                <div
+                  className="uppercase font-semibold status-green"
+                  style={{
+                    fontSize: 'calc(var(--u) * 1.3)',
+                    letterSpacing: '0.12em',
+                    marginTop: 2,
+                  }}
+                >
                   {metric.status}
                 </div>
               </div>

@@ -38,37 +38,76 @@ const rows: Row[] = [
 
 export function SystemMetrics() {
   return (
-    <GlassPanel className="px-2.5 py-2 h-full breathing">
+    <GlassPanel
+      className="h-full breathing"
+      style={{ padding: 'calc(var(--u) * 2.2)' }}
+    >
       <div
-        className="text-[7.5px] uppercase tracking-[0.16em] mb-1.5"
-        style={{ color: 'var(--muted)', fontFamily: 'var(--font-display)' }}
+        className="uppercase"
+        style={{
+          fontSize: 'calc(var(--u) * 1.6)',
+          letterSpacing: '0.18em',
+          color: 'var(--muted)',
+          fontFamily: 'var(--font-display)',
+          marginBottom: 'calc(var(--u) * 1.4)',
+        }}
       >
         System Metrics
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col" style={{ gap: 'calc(var(--u) * 1.1)' }}>
         {rows.map((row) => {
           const Icon = row.icon
           return (
             <div
               key={row.label}
-              className="flex items-center justify-between gap-2 rounded-lg px-1.5 py-1"
+              className="flex items-center justify-between"
               style={{
-                background: 'rgba(0, 40, 70, 0.28)',
-                border: '1px solid rgba(0,229,255,0.16)',
+                gap: 'calc(var(--u) * 1.2)',
+                borderRadius: 'calc(var(--u) * 1.8)',
+                padding: 'calc(var(--u) * 1.2) calc(var(--u) * 1.5)',
+                background: 'rgba(0, 45, 80, 0.32)',
+                border: '1px solid rgba(0,229,255,0.2)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
               }}
             >
-              <div className="flex items-center gap-1.5 min-w-0">
-                <Icon size={11} color="var(--cyan-bright)" strokeWidth={1.8} />
+              <div className="flex items-center min-w-0" style={{ gap: 'calc(var(--u) * 1.4)' }}>
+                <Icon
+                  style={{ width: 'calc(var(--u) * 2.6)', height: 'calc(var(--u) * 2.6)' }}
+                  color="var(--cyan-bright)"
+                  strokeWidth={1.8}
+                />
                 <div className="min-w-0 leading-tight">
-                  <div className="text-[7px] uppercase tracking-[0.08em]" style={{ color: 'var(--silver)' }}>
+                  <div
+                    className="uppercase"
+                    style={{
+                      fontSize: 'calc(var(--u) * 1.35)',
+                      letterSpacing: '0.08em',
+                      color: 'var(--silver)',
+                    }}
+                  >
                     {row.label}
                   </div>
-                  <div className="text-[9px] font-bold status-green tracking-wide">{row.value}</div>
+                  <div
+                    className="font-bold status-green"
+                    style={{
+                      fontSize: 'calc(var(--u) * 2)',
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    {row.value}
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1 shrink-0">
-                <span className="led-dot" style={{ width: 5, height: 5 }} />
-                <span className="text-[6.5px] uppercase tracking-[0.06em]" style={{ color: 'var(--muted)' }}>
+              <div className="flex items-center shrink-0" style={{ gap: 'calc(var(--u) * 0.9)' }}>
+                <span className="led-dot" />
+                <span
+                  className="uppercase"
+                  style={{
+                    fontSize: 'calc(var(--u) * 1.2)',
+                    letterSpacing: '0.06em',
+                    color: 'var(--muted)',
+                  }}
+                >
                   {row.side}
                 </span>
               </div>
