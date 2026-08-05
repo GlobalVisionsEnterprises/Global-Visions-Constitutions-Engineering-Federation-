@@ -24,8 +24,8 @@ export function GlobalStatus() {
         <div
           className="relative"
           style={{
-            width: 'calc(var(--u) * 20)',
-            height: 'calc(var(--u) * 20)',
+            width: 'calc(var(--u) * 22)',
+            height: 'calc(var(--u) * 22)',
           }}
         >
           <div
@@ -51,6 +51,7 @@ export function GlobalStatus() {
               className="h-full w-full object-cover scale-[1.15]"
               animate={{ rotate: 360 }}
               transition={{ duration: 24, ease: 'linear', repeat: Infinity }}
+              style={{ filter: 'saturate(1.35) brightness(1.15)' }}
             />
             <div
               className="absolute inset-0 pointer-events-none opacity-45 mix-blend-screen"

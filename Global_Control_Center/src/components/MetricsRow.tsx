@@ -54,27 +54,27 @@ export function MetricsRow() {
             key={metric.label}
             className="breathing"
             style={{
-              padding: 'calc(var(--u) * 2)',
+              padding: 'calc(var(--u) * 1.1) calc(var(--u) * 1.4)',
               borderRadius: 'var(--radius-sm)',
             }}
           >
-            <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.8)' }}>
+            <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
               <div
-                className="flex items-center justify-center shrink-0"
+                className="flex items-center justify-center shrink-0 icon-glow"
                 style={{
-                  width: 'calc(var(--u) * 8)',
-                  height: 'calc(var(--u) * 8)',
-                  borderRadius: 'calc(var(--u) * 2)',
-                  background: `linear-gradient(160deg, ${metric.accent}55, rgba(8,20,40,0.35))`,
-                  border: `1.5px solid ${metric.accent}aa`,
-                  boxShadow: `0 0 16px ${metric.accent}66, inset 0 1px 0 rgba(255,255,255,0.25)`,
+                  width: 'calc(var(--u) * 6.5)',
+                  height: 'calc(var(--u) * 6.5)',
+                  borderRadius: 'calc(var(--u) * 1.4)',
+                  color: metric.accent,
+                  background: `linear-gradient(160deg, ${metric.accent}66, rgba(4,12,28,0.6))`,
+                  border: `1.5px solid ${metric.accent}99`,
+                  boxShadow: `0 0 14px ${metric.accent}88`,
                 }}
               >
                 <Icon
-                  size={undefined}
-                  style={{ width: 'calc(var(--u) * 3.8)', height: 'calc(var(--u) * 3.8)' }}
+                  style={{ width: 'calc(var(--u) * 3.2)', height: 'calc(var(--u) * 3.2)' }}
                   color={metric.accent}
-                  strokeWidth={1.8}
+                  strokeWidth={1.75}
                 />
               </div>
               <div className="min-w-0 leading-[1.05]">
@@ -92,7 +92,7 @@ export function MetricsRow() {
                   className="font-bold"
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: 'calc(var(--u) * 3.2)',
+                    fontSize: 'calc(var(--u) * 2.8)',
                     letterSpacing: '0.04em',
                     color: metric.accent,
                     textShadow: `0 0 12px ${metric.accent}99`,

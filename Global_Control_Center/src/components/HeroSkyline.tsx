@@ -7,24 +7,24 @@ export function HeroSkyline() {
       <div
         className="relative overflow-hidden"
         style={{
-          height: 'calc(var(--u) * 34)',
+          height: 'calc(var(--u) * 30)',
           borderRadius: 'var(--radius)',
-          border: '1.5px solid rgba(0,230,255,0.7)',
+          border: '1.5px solid rgba(0,200,230,0.55)',
           boxShadow:
-            '0 0 0 1.5px rgba(0,200,255,0.2), 0 0 32px rgba(0,180,255,0.35), 0 12px 32px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.28)',
+            '0 0 0 1px rgba(0,160,200,0.12), 0 0 18px rgba(0,160,220,0.22), 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.18)',
         }}
       >
         <img
           src={smartCity}
           alt="Smart city skyline"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: 'center 32%', filter: 'saturate(1.25) contrast(1.1) brightness(0.95)' }}
+          style={{ objectPosition: 'center 32%', filter: 'saturate(1.2) contrast(1.15) brightness(0.82)' }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(2,6,16,0.5) 0%, rgba(2,8,20,0.2) 38%, rgba(2,8,20,0.65) 100%), radial-gradient(ellipse at 50% 58%, rgba(0,180,255,0.32), transparent 58%)',
+              'linear-gradient(180deg, rgba(1,4,12,0.72) 0%, rgba(2,6,16,0.35) 40%, rgba(1,4,12,0.78) 100%), radial-gradient(ellipse at 50% 58%, rgba(0,160,220,0.28), transparent 58%)',
           }}
         />
         <div
@@ -53,9 +53,9 @@ export function HeroSkyline() {
           style={{
             width: '22%',
             aspectRatio: '1',
-            background: 'radial-gradient(circle, rgba(100,230,255,0.7), rgba(0,140,255,0.2) 55%, transparent 72%)',
-            filter: 'blur(3px)',
-            boxShadow: '0 0 60px rgba(0,220,255,0.7)',
+            background: 'radial-gradient(circle, rgba(80,220,255,0.85), rgba(0,120,220,0.25) 50%, transparent 70%)',
+            filter: 'blur(2px)',
+            boxShadow: '0 0 70px rgba(0,210,255,0.85)',
           }}
         />
 
@@ -64,7 +64,7 @@ export function HeroSkyline() {
           style={{ top: '10%' }}
         >
           <h2
-            className="metallic-title"
+            className="metallic-title metallic-hero"
             style={{
               fontSize: 'calc(var(--u) * 4)',
               letterSpacing: '0.16em',

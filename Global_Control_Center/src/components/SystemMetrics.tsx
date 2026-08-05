@@ -40,7 +40,7 @@ export function SystemMetrics() {
   return (
     <GlassPanel
       className="h-full breathing"
-      style={{ padding: 'calc(var(--u) * 1.6)' }}
+      style={{ padding: 'calc(var(--u) * 1.3)' }}
     >
       <div
         className="uppercase"
@@ -54,7 +54,7 @@ export function SystemMetrics() {
       >
         System Metrics
       </div>
-      <div className="flex flex-col" style={{ gap: 'calc(var(--u) * 0.7)' }}>
+      <div className="flex flex-col" style={{ gap: 'calc(var(--u) * 0.55)' }}>
         {rows.map((row) => {
           const Icon = row.icon
           return (
@@ -64,7 +64,8 @@ export function SystemMetrics() {
               style={{
                 gap: 'calc(var(--u) * 1.2)',
                 borderRadius: 'calc(var(--u) * 1.8)',
-                padding: 'calc(var(--u) * 1.2) calc(var(--u) * 1.5)',
+                padding: 'calc(var(--u) * 0.85) calc(var(--u) * 1.1)',
+                borderBottom: '1px solid rgba(0,180,220,0.12)',
                 background: 'rgba(0, 45, 80, 0.32)',
                 border: '1px solid rgba(0,229,255,0.2)',
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',

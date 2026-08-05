@@ -20,7 +20,7 @@ export default function App() {
         style={{
           gridTemplateColumns: '0.85fr 1.15fr',
           gap: 'calc(var(--u) * 1.2)',
-          height: 'calc(var(--u) * 32)',
+          height: 'calc(var(--u) * 28)',
         }}
       >
         <GlobalStatus />
