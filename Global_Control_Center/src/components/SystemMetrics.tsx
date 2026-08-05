@@ -1,114 +1,81 @@
-import { Cpu, MemoryStick, Network, Signal, Timer, Zap } from 'lucide-react'
+import { Cpu, Database, Network, Waves } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { GlassPanel } from './GlassPanel'
 
-type MetricRow = {
+type Row = {
   label: string
   value: string
+  side: string
   icon: LucideIcon
 }
 
-type Indicator = {
-  label: string
-  level: number
-}
-
-const rows: MetricRow[] = [
-  { label: 'CPU Load', value: '18%', icon: Cpu },
-  { label: 'Memory', value: '42%', icon: MemoryStick },
-  { label: 'Traffic', value: '1.2 Gbps', icon: Network },
-  { label: 'Latency', value: '12 ms', icon: Timer },
-  { label: 'Power Grid', value: 'Stable', icon: Zap },
-  { label: 'Signal', value: 'Optimal', icon: Signal },
-]
-
-const indicators: Indicator[] = [
-  { label: 'Latency', level: 92 },
-  { label: 'Bandwidth', level: 88 },
-  { label: 'Storage', level: 76 },
-  { label: 'Uplink', level: 95 },
+const rows: Row[] = [
+  {
+    label: 'Data Streams',
+    value: '128.73 Tbps',
+    side: 'Live Throughput',
+    icon: Waves,
+  },
+  {
+    label: 'Active Connections',
+    value: '15.39M',
+    side: 'Global Connections',
+    icon: Network,
+  },
+  {
+    label: 'AI Processing Power',
+    value: '248.59 PFLOPS',
+    side: 'Total Compute',
+    icon: Cpu,
+  },
+  {
+    label: 'Storage Utilization',
+    value: '42.7%',
+    side: 'of 100 PB',
+    icon: Database,
+  },
 ]
 
 export function SystemMetrics() {
   return (
-    <div className="grid grid-cols-[1.4fr_0.8fr] gap-3.5 h-full">
-      <GlassPanel className="px-4 py-3.5 h-full" breathing>
-        <div
-          className="text-[12px] uppercase tracking-[0.2em] mb-3"
-          style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}
-        >
-          System Metrics
-        </div>
-        <div className="flex flex-col gap-2.5">
-          {rows.map((row) => {
-            const Icon = row.icon
-            return (
-              <div
-                key={row.label}
-                className="flex items-center justify-between gap-3 rounded-xl px-2.5 py-2"
-                style={{
-                  background: 'rgba(0, 40, 70, 0.28)',
-                  border: '1px solid rgba(0,229,255,0.18)',
-                }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Icon size={16} color="var(--cyan-bright)" strokeWidth={1.8} />
-                  <span
-                    className="text-[13px] uppercase tracking-[0.12em]"
-                    style={{ color: 'var(--silver)' }}
-                  >
+    <GlassPanel className="px-2.5 py-2 h-full breathing">
+      <div
+        className="text-[7.5px] uppercase tracking-[0.16em] mb-1.5"
+        style={{ color: 'var(--muted)', fontFamily: 'var(--font-display)' }}
+      >
+        System Metrics
+      </div>
+      <div className="flex flex-col gap-1">
+        {rows.map((row) => {
+          const Icon = row.icon
+          return (
+            <div
+              key={row.label}
+              className="flex items-center justify-between gap-2 rounded-lg px-1.5 py-1"
+              style={{
+                background: 'rgba(0, 40, 70, 0.28)',
+                border: '1px solid rgba(0,229,255,0.16)',
+              }}
+            >
+              <div className="flex items-center gap-1.5 min-w-0">
+                <Icon size={11} color="var(--cyan-bright)" strokeWidth={1.8} />
+                <div className="min-w-0 leading-tight">
+                  <div className="text-[7px] uppercase tracking-[0.08em]" style={{ color: 'var(--silver)' }}>
                     {row.label}
-                  </span>
+                  </div>
+                  <div className="text-[9px] font-bold status-green tracking-wide">{row.value}</div>
                 </div>
-                <span className="text-[13px] font-semibold status-green tracking-wide">
-                  {row.value}
-                </span>
               </div>
-            )
-          })}
-        </div>
-      </GlassPanel>
-
-      <GlassPanel className="px-4 py-3.5 h-full" breathing>
-        <div
-          className="text-[12px] uppercase tracking-[0.2em] mb-3"
-          style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}
-        >
-          Indicators
-        </div>
-        <div className="flex flex-col gap-3">
-          {indicators.map((item) => (
-            <div key={item.label}>
-              <div className="flex items-center justify-between mb-1.5">
-                <span
-                  className="text-[12px] uppercase tracking-[0.14em]"
-                  style={{ color: 'var(--silver)' }}
-                >
-                  {item.label}
+              <div className="flex items-center gap-1 shrink-0">
+                <span className="led-dot" style={{ width: 5, height: 5 }} />
+                <span className="text-[6.5px] uppercase tracking-[0.06em]" style={{ color: 'var(--muted)' }}>
+                  {row.side}
                 </span>
-                <span className="text-[11px] status-green">{item.level}%</span>
-              </div>
-              <div
-                className="h-2.5 rounded-sm overflow-hidden"
-                style={{
-                  background: 'rgba(0,40,70,0.55)',
-                  border: '1px solid rgba(0,229,255,0.2)',
-                }}
-              >
-                <div
-                  className="h-full"
-                  style={{
-                    width: `${item.level}%`,
-                    background:
-                      'linear-gradient(90deg, rgba(34,255,138,0.55), #22ff8a)',
-                    boxShadow: '0 0 10px rgba(34,255,138,0.55)',
-                  }}
-                />
               </div>
             </div>
-          ))}
-        </div>
-      </GlassPanel>
-    </div>
+          )
+        })}
+      </div>
+    </GlassPanel>
   )
 }

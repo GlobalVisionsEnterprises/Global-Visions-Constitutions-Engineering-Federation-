@@ -1,4 +1,4 @@
-import { Building2, Clock3, Heart, Shield } from 'lucide-react'
+import { Clock3, HeartPulse, ShieldPlus, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { GlassPanel } from './GlassPanel'
 
@@ -8,88 +8,72 @@ type Metric = {
   status: string
   icon: LucideIcon
   accent: string
-  glow: string
 }
 
 const metrics: Metric[] = [
   {
-    label: 'System Health',
+    label: 'Ecosystem Health',
     value: '100%',
-    status: 'ACTIVE',
-    icon: Heart,
-    accent: '#22ff8a',
-    glow: 'rgba(34,255,138,0.45)',
+    status: 'OPTIMAL',
+    icon: HeartPulse,
+    accent: '#1dff8a',
   },
   {
-    label: 'Live Assets',
-    value: '15,286',
+    label: 'Users Worldwide',
+    value: '12.48B',
     status: 'ACTIVE',
-    icon: Building2,
-    accent: '#3db8ff',
-    glow: 'rgba(61,184,255,0.45)',
+    icon: Users,
+    accent: '#5eb8ff',
   },
   {
-    label: 'High-Up Time',
-    value: '99.99%',
+    label: 'System Uptime',
+    value: '99.999%',
     status: 'OPERATIONAL',
     icon: Clock3,
-    accent: '#22ff8a',
-    glow: 'rgba(34,255,138,0.45)',
+    accent: '#1dff8a',
   },
   {
-    label: 'Security Level',
+    label: 'Security Status',
     value: 'MAXIMUM',
-    status: 'SECURE',
-    icon: Shield,
+    status: 'PROTECTED',
+    icon: ShieldPlus,
     accent: '#b56cff',
-    glow: 'rgba(181,108,255,0.5)',
   },
 ]
 
 export function MetricsRow() {
   return (
-    <section className="grid grid-cols-4 gap-3.5">
+    <section className="grid grid-cols-4 gap-1.5 shrink-0">
       {metrics.map((metric) => {
         const Icon = metric.icon
         return (
-          <GlassPanel
-            key={metric.label}
-            className="px-4 py-3.5 min-h-[92px]"
-            breathing
-            shine
-          >
-            <div className="flex items-center gap-3.5 h-full">
+          <GlassPanel key={metric.label} className="px-1.5 py-1.5 breathing" style={{ borderRadius: 11 }}>
+            <div className="flex items-center gap-1.5">
               <div
-                className="flex h-12 w-12 items-center justify-center rounded-xl shrink-0"
+                className="flex h-7 w-7 items-center justify-center rounded-lg shrink-0"
                 style={{
-                  background: `linear-gradient(160deg, ${metric.accent}33, rgba(8,20,40,0.4))`,
-                  border: `1px solid ${metric.accent}88`,
-                  boxShadow: `0 0 18px ${metric.glow}, inset 0 1px 0 rgba(255,255,255,0.2)`,
+                  background: `linear-gradient(160deg, ${metric.accent}44, rgba(8,20,40,0.35))`,
+                  border: `1px solid ${metric.accent}99`,
+                  boxShadow: `0 0 10px ${metric.accent}55`,
                 }}
               >
-                <Icon size={24} color={metric.accent} strokeWidth={1.75} />
+                <Icon size={14} color={metric.accent} strokeWidth={1.9} />
               </div>
-              <div className="min-w-0">
-                <div
-                  className="text-[11px] uppercase tracking-[0.16em]"
-                  style={{ color: 'var(--text-muted)' }}
-                >
+              <div className="min-w-0 leading-tight">
+                <div className="text-[6.5px] uppercase tracking-[0.06em] truncate" style={{ color: 'var(--muted)' }}>
                   {metric.label}
                 </div>
                 <div
-                  className="text-[22px] font-bold leading-none mt-1 tracking-wide"
+                  className="text-[11px] font-bold tracking-wide truncate"
                   style={{
                     fontFamily: 'var(--font-display)',
                     color: metric.accent,
-                    textShadow: `0 0 12px ${metric.glow}`,
+                    textShadow: `0 0 8px ${metric.accent}88`,
                   }}
                 >
                   {metric.value}
                 </div>
-                <div
-                  className="text-[11px] uppercase tracking-[0.18em] mt-1.5 status-green"
-                  style={{ fontWeight: 600 }}
-                >
+                <div className="text-[6.5px] uppercase tracking-[0.1em] status-green font-semibold">
                   {metric.status}
                 </div>
               </div>

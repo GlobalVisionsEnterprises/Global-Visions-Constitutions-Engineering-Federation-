@@ -5,8 +5,8 @@ type ScrollRailProps = {
 }
 
 export function ScrollRail({ containerRef }: ScrollRailProps) {
-  const [thumbTop, setThumbTop] = useState(4)
-  const [thumbHeight, setThumbHeight] = useState(54)
+  const [thumbTop, setThumbTop] = useState(2)
+  const [thumbHeight, setThumbHeight] = useState(36)
   const [dragging, setDragging] = useState(false)
 
   useEffect(() => {
@@ -15,17 +15,16 @@ export function ScrollRail({ containerRef }: ScrollRailProps) {
 
     const update = () => {
       const { scrollTop, scrollHeight, clientHeight } = el
-      if (scrollHeight <= clientHeight) {
-        setThumbTop(4)
-        setThumbHeight(Math.max(clientHeight - 8, 40)
-        )
+      if (scrollHeight <= clientHeight + 1) {
+        setThumbTop(2)
+        setThumbHeight(Math.max(clientHeight - 4, 28))
         return
       }
-      const track = clientHeight - 8
+      const track = clientHeight - 4
       const ratio = clientHeight / scrollHeight
-      const height = Math.max(ratio * track, 42)
+      const height = Math.max(ratio * track, 28)
       const maxTop = track - height
-      const top = 4 + (scrollTop / (scrollHeight - clientHeight)) * maxTop
+      const top = 2 + (scrollTop / (scrollHeight - clientHeight)) * maxTop
       setThumbHeight(height)
       setThumbTop(top)
     }
@@ -47,8 +46,8 @@ export function ScrollRail({ containerRef }: ScrollRailProps) {
     const onMove = (event: PointerEvent) => {
       const rect = el.getBoundingClientRect()
       const y = event.clientY - rect.top
-      const track = el.clientHeight - 8
-      const maxTop = track - thumbHeight
+      const track = el.clientHeight - 4
+      const maxTop = Math.max(track - thumbHeight, 1)
       const nextTop = Math.min(Math.max(y - thumbHeight / 2, 0), maxTop)
       const scrollable = el.scrollHeight - el.clientHeight
       el.scrollTop = (nextTop / maxTop) * scrollable
@@ -64,7 +63,7 @@ export function ScrollRail({ containerRef }: ScrollRailProps) {
   }, [dragging, containerRef, thumbHeight])
 
   return (
-    <div className="scroll-rail self-stretch my-1">
+    <div className="scroll-rail self-stretch">
       <div
         className="scroll-thumb"
         style={{ top: thumbTop, height: thumbHeight }}

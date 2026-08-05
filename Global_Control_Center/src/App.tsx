@@ -1,3 +1,4 @@
+import { ScaleToFit } from './components/ScaleToFit'
 import { Header } from './components/Header'
 import { HeroSkyline } from './components/HeroSkyline'
 import { MetricsRow } from './components/MetricsRow'
@@ -9,17 +10,17 @@ import { BottomUtilityBar } from './components/BottomUtilityBar'
 
 export default function App() {
   return (
-    <div className="app-shell">
+    <ScaleToFit>
       <Header />
       <HeroSkyline />
       <MetricsRow />
       <CommandCenter />
-      <section className="grid grid-cols-[0.9fr_2.1fr] gap-3.5">
+      <section className="grid grid-cols-[0.85fr_1.15fr] gap-1.5 shrink-0" style={{ height: 128 }}>
         <GlobalStatus />
         <SystemMetrics />
       </section>
       <BottomNavigation />
       <BottomUtilityBar />
-    </div>
+    </ScaleToFit>
   )
 }
