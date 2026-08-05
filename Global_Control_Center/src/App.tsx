@@ -14,7 +14,7 @@ export default function App() {
       <HeroSkyline />
       <MetricsRow />
       <CommandCenter />
-      <section className="grid grid-cols-1 xl:grid-cols-[0.9fr_2.1fr] gap-3.5">
+      <section className="grid grid-cols-[0.9fr_2.1fr] gap-3.5">
         <GlobalStatus />
         <SystemMetrics />
       </section>
