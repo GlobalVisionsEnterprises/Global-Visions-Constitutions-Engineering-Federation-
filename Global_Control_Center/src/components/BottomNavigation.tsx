@@ -42,9 +42,9 @@ export function BottomNavigation() {
             variant="button"
             active={isActive}
             style={{
-              padding: 'calc(var(--u) * 1.6) calc(var(--u) * 1)',
-              minHeight: 'calc(var(--u) * 11)',
-              borderRadius: 'calc(var(--u) * 2.4)',
+              padding: 'calc(var(--u) * 1.4) calc(var(--u) * 1.2)',
+              minHeight: 'calc(var(--u) * 10)',
+              borderRadius: 'calc(var(--u) * 2.8)',
             }}
             onClick={() => setActive(item.id)}
           >

@@ -67,7 +67,7 @@ export function Header() {
               fontWeight: 500,
             }}
           >
-            Autonomous. Intelligent Ecosystem. Limitless Possibilities.
+            AUTONOMOUS. INTELLIGENT ECOSYSTEM. LIMITLESS POSSIBILITIES.
           </p>
         </div>
       </div>

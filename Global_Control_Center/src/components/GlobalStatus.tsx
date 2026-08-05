@@ -6,7 +6,7 @@ export function GlobalStatus() {
   return (
     <GlassPanel
       className="h-full breathing"
-      style={{ padding: 'calc(var(--u) * 2.2)' }}
+      style={{ padding: 'calc(var(--u) * 1.6)' }}
     >
       <div className="flex h-full flex-col items-center justify-between">
         <div
@@ -24,8 +24,8 @@ export function GlobalStatus() {
         <div
           className="relative"
           style={{
-            width: 'calc(var(--u) * 18)',
-            height: 'calc(var(--u) * 18)',
+            width: 'calc(var(--u) * 20)',
+            height: 'calc(var(--u) * 20)',
           }}
         >
           <div

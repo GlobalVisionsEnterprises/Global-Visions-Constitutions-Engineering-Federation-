@@ -135,12 +135,12 @@ export function CommandCenter() {
   return (
     <GlassPanel
       className="flex-1 min-h-0 breathing"
-      style={{ padding: 'calc(var(--u) * 2)' }}
+      style={{ padding: 'calc(var(--u) * 1.4)' }}
     >
       <div className="flex h-full flex-col min-h-0">
         <div
           className="flex items-center justify-between shrink-0"
-          style={{ marginBottom: 'calc(var(--u) * 1.6)' }}
+          style={{ marginBottom: 'calc(var(--u) * 1)' }}
         >
           <div className="flex items-center" style={{ gap: 'calc(var(--u) * 1.4)' }}>
             <LayoutGrid
@@ -194,8 +194,8 @@ export function CommandCenter() {
             <div
               className="grid grid-cols-4"
               style={{
-                gap: 'calc(var(--u) * 1.8)',
-                gridAutoRows: 'calc(var(--u) * 22)',
+                gap: 'calc(var(--u) * 1.2)',
+                gridAutoRows: 'calc(var(--u) * 17)',
               }}
             >
               {apps.map((app) => (

@@ -18,9 +18,9 @@ export default function App() {
       <section
         className="grid shrink-0"
         style={{
-          gridTemplateColumns: '0.88fr 1.12fr',
-          gap: 'calc(var(--u) * 1.6)',
-          height: 'calc(var(--u) * 34)',
+          gridTemplateColumns: '0.85fr 1.15fr',
+          gap: 'calc(var(--u) * 1.2)',
+          height: 'calc(var(--u) * 32)',
         }}
       >
         <GlobalStatus />

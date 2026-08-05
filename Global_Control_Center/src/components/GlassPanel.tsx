@@ -29,7 +29,7 @@ export function GlassPanel({
     .filter(Boolean)
     .join(' ')
 
-  const content = <div className="glass-inner">{children}</div>
+  const content = <div className="glass-inner relative">{children}</div>
 
   if (as === 'button') {
     return (
