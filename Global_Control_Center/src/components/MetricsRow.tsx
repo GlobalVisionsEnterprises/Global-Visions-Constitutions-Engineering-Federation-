@@ -47,24 +47,27 @@ export function MetricsRow() {
       {metrics.map((metric) => {
         const Icon = metric.icon
         return (
-          <GlassPanel key={metric.label} className="px-1.5 py-1.5 breathing" style={{ borderRadius: 11 }}>
-            <div className="flex items-center gap-1.5">
+          <GlassPanel key={metric.label} className="px-1 py-1.5 breathing" style={{ borderRadius: 11 }}>
+            <div className="flex items-center gap-1">
               <div
-                className="flex h-7 w-7 items-center justify-center rounded-lg shrink-0"
+                className="flex h-6 w-6 items-center justify-center rounded-md shrink-0"
                 style={{
                   background: `linear-gradient(160deg, ${metric.accent}44, rgba(8,20,40,0.35))`,
                   border: `1px solid ${metric.accent}99`,
                   boxShadow: `0 0 10px ${metric.accent}55`,
                 }}
               >
-                <Icon size={14} color={metric.accent} strokeWidth={1.9} />
+                <Icon size={12} color={metric.accent} strokeWidth={1.9} />
               </div>
-              <div className="min-w-0 leading-tight">
-                <div className="text-[6.5px] uppercase tracking-[0.06em] truncate" style={{ color: 'var(--muted)' }}>
+              <div className="min-w-0 leading-[1.05]">
+                <div
+                  className="text-[5.5px] uppercase tracking-[0.04em]"
+                  style={{ color: 'var(--muted)' }}
+                >
                   {metric.label}
                 </div>
                 <div
-                  className="text-[11px] font-bold tracking-wide truncate"
+                  className="text-[9px] font-bold tracking-wide"
                   style={{
                     fontFamily: 'var(--font-display)',
                     color: metric.accent,
@@ -73,7 +76,7 @@ export function MetricsRow() {
                 >
                   {metric.value}
                 </div>
-                <div className="text-[6.5px] uppercase tracking-[0.1em] status-green font-semibold">
+                <div className="text-[5.5px] uppercase tracking-[0.08em] status-green font-semibold">
                   {metric.status}
                 </div>
               </div>
