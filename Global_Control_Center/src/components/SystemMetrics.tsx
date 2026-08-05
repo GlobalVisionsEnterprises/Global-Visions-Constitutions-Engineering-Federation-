@@ -39,7 +39,7 @@ const rows: Row[] = [
 export function SystemMetrics() {
   return (
     <GlassPanel
-      className="h-full breathing"
+      className="h-full breathing flex flex-col"
       style={{ padding: 'calc(var(--u) * 1.3)' }}
     >
       <div
@@ -49,12 +49,12 @@ export function SystemMetrics() {
           letterSpacing: '0.18em',
           color: 'var(--muted)',
           fontFamily: 'var(--font-display)',
-          marginBottom: 'calc(var(--u) * 1.4)',
+          marginBottom: 'calc(var(--u) * 1)',
         }}
       >
         System Metrics
       </div>
-      <div className="flex flex-col" style={{ gap: 'calc(var(--u) * 0.55)' }}>
+      <div className="flex flex-col flex-1 min-h-0 justify-between">
         {rows.map((row) => {
           const Icon = row.icon
           return (
@@ -64,8 +64,7 @@ export function SystemMetrics() {
               style={{
                 gap: 'calc(var(--u) * 1.2)',
                 borderRadius: 'calc(var(--u) * 1.8)',
-                padding: 'calc(var(--u) * 0.85) calc(var(--u) * 1.1)',
-                borderBottom: '1px solid rgba(0,180,220,0.12)',
+                padding: 'calc(var(--u) * 0.6) calc(var(--u) * 1.1)',
                 background: 'rgba(0, 45, 80, 0.32)',
                 border: '1px solid rgba(0,229,255,0.2)',
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
@@ -81,7 +80,7 @@ export function SystemMetrics() {
                   <div
                     className="uppercase"
                     style={{
-                      fontSize: 'calc(var(--u) * 1.35)',
+                      fontSize: 'calc(var(--u) * 1.3)',
                       letterSpacing: '0.08em',
                       color: 'var(--silver)',
                     }}
@@ -91,7 +90,7 @@ export function SystemMetrics() {
                   <div
                     className="font-bold status-green"
                     style={{
-                      fontSize: 'calc(var(--u) * 2)',
+                      fontSize: 'calc(var(--u) * 1.85)',
                       letterSpacing: '0.04em',
                     }}
                   >

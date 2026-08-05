@@ -134,7 +134,7 @@ export function CommandCenter() {
 
   return (
     <GlassPanel
-      className="shrink-0 breathing"
+      className="flex-1 min-h-0 breathing"
       style={{ padding: 'calc(var(--u) * 1.2)' }}
     >
       <div className="flex h-full flex-col min-h-0">
@@ -183,13 +183,13 @@ export function CommandCenter() {
         </div>
 
         <div
-          className="flex items-stretch"
-          style={{ gap: 'calc(var(--u) * 1)', height: 'calc(var(--u) * 72)' }}
+          className="flex items-stretch flex-1 min-h-0"
+          style={{ gap: 'calc(var(--u) * 1)' }}
         >
           <div
             id="command-grid"
             ref={gridRef}
-            className="no-scrollbar flex-1 overflow-y-auto h-full"
+            className="no-scrollbar flex-1 overflow-y-auto min-h-0"
           >
             <div
               className="grid grid-cols-4"

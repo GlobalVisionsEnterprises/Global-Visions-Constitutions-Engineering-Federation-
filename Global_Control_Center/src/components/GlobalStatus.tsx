@@ -31,27 +31,27 @@ export function GlobalStatus() {
           <div
             className="absolute rounded-full"
             style={{
-              inset: 'calc(var(--u) * -2)',
+              inset: 'calc(var(--u) * -3)',
               background:
-                'radial-gradient(circle, rgba(0,229,255,0.4), transparent 68%)',
-              filter: 'blur(6px)',
+                'radial-gradient(circle, rgba(60,235,255,0.55), transparent 68%)',
+              filter: 'blur(7px)',
             }}
           />
           <div
             className="relative h-full w-full overflow-hidden rounded-full"
             style={{
-              border: '1.5px solid rgba(0,234,255,0.55)',
+              border: '1.5px solid rgba(60,240,255,0.7)',
               boxShadow:
-                '0 0 28px rgba(0,229,255,0.55), inset 0 0 18px rgba(0,180,255,0.4)',
+                '0 0 40px rgba(0,229,255,0.7), 0 0 70px rgba(0,200,255,0.3), inset 0 0 20px rgba(0,190,255,0.45)',
             }}
           >
             <motion.img
               src={earth}
               alt="Holographic Earth"
-              className="h-full w-full object-cover scale-[1.15]"
+              className="h-full w-full object-cover scale-[1.2]"
               animate={{ rotate: 360 }}
               transition={{ duration: 24, ease: 'linear', repeat: Infinity }}
-              style={{ filter: 'saturate(1.35) brightness(1.15)' }}
+              style={{ filter: 'saturate(1.5) brightness(1.3) contrast(1.1)' }}
             />
             <div
               className="absolute inset-0 pointer-events-none opacity-45 mix-blend-screen"

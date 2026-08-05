@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react'
 
-/** Global density reduction vs prior build — reference-matched compact scale */
-const DENSITY = 0.935
+/**
+ * Fill the viewport edge-to-edge with zero dead space.
+ *
+ * Width drives horizontal density (design ~92 virtual units wide).
+ * Height is bounded only by the FIXED (non-scrolling) chrome — the
+ * Command Center is flex-1 and absorbs all leftover vertical space,
+ * so there is never a gap below the bottom navigation.
+ */
+const WIDTH_UNITS = 90
+const FIXED_HEIGHT_BUDGET = 124 // header + hero + metrics + bottom row + nav + utility + gaps + 1 command row minimum
 
 type ScaleToFitProps = {
   children: React.ReactNode
@@ -12,10 +20,10 @@ export function ScaleToFit({ children }: ScaleToFitProps) {
 
   useEffect(() => {
     const update = () => {
-      const pad = 4
+      const pad = 3
       const availW = window.innerWidth - pad * 2
       const availH = window.innerHeight - pad * 2
-      const unit = Math.min(availW / 100, availH / 218) * DENSITY
+      const unit = Math.min(availW / WIDTH_UNITS, availH / FIXED_HEIGHT_BUDGET)
 
       document.documentElement.style.setProperty('--u', `${unit}px`)
       document.documentElement.style.setProperty('--canvas-w', `${availW}px`)

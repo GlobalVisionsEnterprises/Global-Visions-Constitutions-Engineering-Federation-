@@ -66,9 +66,9 @@ export function MetricsRow() {
                   height: 'calc(var(--u) * 6.5)',
                   borderRadius: 'calc(var(--u) * 1.4)',
                   color: metric.accent,
-                  background: `linear-gradient(160deg, ${metric.accent}66, rgba(4,12,28,0.6))`,
-                  border: `1.5px solid ${metric.accent}99`,
-                  boxShadow: `0 0 14px ${metric.accent}88`,
+                  background: `linear-gradient(160deg, ${metric.accent}77, rgba(4,12,28,0.55) 60%)`,
+                  border: `1.5px solid ${metric.accent}cc`,
+                  boxShadow: `0 0 20px ${metric.accent}aa, inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 4px rgba(0,0,0,0.4)`,
                 }}
               >
                 <Icon

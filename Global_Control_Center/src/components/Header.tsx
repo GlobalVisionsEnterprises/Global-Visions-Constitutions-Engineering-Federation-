@@ -40,18 +40,18 @@ export function Header() {
           alt="GV"
           className="rounded-full object-cover shrink-0"
           style={{
-            width: 'calc(var(--u) * 11)',
-            height: 'calc(var(--u) * 11)',
+            width: 'calc(var(--u) * 11.8)',
+            height: 'calc(var(--u) * 11.8)',
             boxShadow:
-              '0 0 18px rgba(0,220,255,0.5), 0 0 6px rgba(240,197,106,0.35)',
-            border: '1.5px solid rgba(200,235,255,0.55)',
+              '0 0 22px rgba(0,220,255,0.55), 0 0 8px rgba(240,197,106,0.4)',
+            border: '1.5px solid rgba(210,240,255,0.65)',
           }}
         />
         <div className="min-w-0">
           <h1
             className="metallic-title leading-none"
             style={{
-              fontSize: 'calc(var(--u) * 3.6)',
+              fontSize: 'calc(var(--u) * 3.9)',
               letterSpacing: '0.16em',
             }}
           >
@@ -61,7 +61,7 @@ export function Header() {
             className="uppercase leading-tight"
             style={{
               marginTop: 'calc(var(--u) * 1.1)',
-              fontSize: 'calc(var(--u) * 1.55)',
+              fontSize: 'calc(var(--u) * 1.65)',
               letterSpacing: '0.14em',
               color: 'var(--muted)',
               fontWeight: 500,
@@ -79,10 +79,10 @@ export function Header() {
             alt="Supreme Admin"
             className="rounded-full object-cover"
             style={{
-              width: 'calc(var(--u) * 8.5)',
-              height: 'calc(var(--u) * 8.5)',
-              border: '1.5px solid rgba(0,220,255,0.5)',
-              boxShadow: '0 0 14px rgba(0,200,255,0.4)',
+              width: 'calc(var(--u) * 9)',
+              height: 'calc(var(--u) * 9)',
+              border: '1.5px solid rgba(0,220,255,0.55)',
+              boxShadow: '0 0 18px rgba(0,200,255,0.45)',
             }}
           />
           <div className="leading-tight text-right">
@@ -90,7 +90,7 @@ export function Header() {
               className="font-semibold uppercase"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'calc(var(--u) * 1.7)',
+                fontSize: 'calc(var(--u) * 1.8)',
                 letterSpacing: '0.12em',
                 color: 'var(--silver)',
               }}
@@ -100,7 +100,7 @@ export function Header() {
             <div
               className="uppercase"
               style={{
-                fontSize: 'calc(var(--u) * 1.45)',
+                fontSize: 'calc(var(--u) * 1.55)',
                 letterSpacing: '0.14em',
                 color: 'var(--cyan-bright)',
                 marginTop: 2,
@@ -115,7 +115,7 @@ export function Header() {
           className="text-right"
           style={{
             padding: 'calc(var(--u) * 1.4) calc(var(--u) * 2.2)',
-            minWidth: 'calc(var(--u) * 22)',
+            minWidth: 'calc(var(--u) * 23)',
             borderRadius: 'calc(var(--u) * 2.4)',
           }}
         >
@@ -124,10 +124,10 @@ export function Header() {
               className="font-bold"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'calc(var(--u) * 2.6)',
+                fontSize: 'calc(var(--u) * 2.8)',
                 letterSpacing: '0.06em',
                 color: 'var(--cyan-bright)',
-                textShadow: '0 0 12px rgba(0,230,255,0.45)',
+                textShadow: '0 0 14px rgba(0,230,255,0.5)',
               }}
             >
               {now.time}
